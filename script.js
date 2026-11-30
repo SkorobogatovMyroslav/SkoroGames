@@ -898,6 +898,22 @@ function startPingPong() {
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
 
+    canvas.addEventListener('touchmove', (e) => {
+        let rect = canvas.getBoundingClientRect();
+        let touchY = e.touches[0].clientY - rect.top;
+        
+        // Рухаємо ракетку гравця за пальцем (центруємо по вертикалі)
+        playerPaddle.y = touchY - playerPaddle.height / 2;
+        
+        // Обмежуємо, щоб ракетка не вилітав за межі поля
+        if (playerPaddle.y < 0) playerPaddle.y = 0;
+        if (playerPaddle.y > canvas.height - playerPaddle.height) {
+            playerPaddle.y = canvas.height - playerPaddle.height;
+        }
+        
+        e.preventDefault();
+    }, { passive: false });
+
     function isDown(engChar, ukrChar, code) {
         return keys[engChar] || keys[ukrChar] || keys[code];
     }
@@ -1158,6 +1174,46 @@ function startSnake() {
     }
 
     restartBtn.addEventListener('click', initGame);
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    canvas.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        e.preventDefault();
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', (e) => {
+        if (!touchStartX || !touchStartY) return;
+
+        let touchEndX = e.changedTouches[0].clientX;
+        let touchEndY = e.changedTouches[0].clientY;
+
+        let diffX = touchEndX - touchStartX;
+        let diffY = touchEndY - touchStartY;
+
+        // Визначаємо, куди свайпнули сильніше (по горизонталі чи вертикалі)
+        if (Math.abs(diffX) > Math.abs(diffY)) {
+            // Горизонтальний свайп
+            if (diffX > 30 && dx === 0) {
+                dx = grid; dy = 0; // Вправо
+            } else if (diffX < -30 && dx === 0) {
+                dx = -grid; dy = 0; // Вліво
+            }
+        } else {
+            // Вертикальний свайп
+            if (diffY > 30 && dy === 0) {
+                dx = 0; dy = grid; // Вниз
+            } else if (diffY < -30 && dy === 0) {
+                dx = 0; dy = -grid; // Вгору
+            }
+        }
+
+        touchStartX = 0;
+        touchStartY = 0;
+        e.preventDefault();
+    }, { passive: false });
 
     spawnFood();
     const handleSnakeKeydown = (event) => changeDirection(event);
