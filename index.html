@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkoroGames</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайту -->
+    <header>
+        <div class="header-spacer"></div>
+        <h1 data-i18n="site-title">SkoroGames</h1>
+        <button id="settings-btn"><span data-i18n="settings-btn">⚙️ Налаштування</span></button>
+    </header>
+
+    <!-- Випадаючий список категорій -->
+    <div class="category-select-container">
+        <label for="category-select" data-i18n="category-label">Категорія: </label>
+        <select id="category-select">
+            <option value="all" data-i18n="cat-all">Усі ігри (Звичайні)</option>
+            <option value="1" data-i18n="cat-1p">На одного гравця</option>
+            <option value="2" data-i18n="cat-2p">На двох гравців</option>
+        </select>
+    </div>
+
+    <!-- Сітка з іграми -->
+    <main class="games-grid">
+        <div class="game-card" data-players="2" data-game="tictactoe">
+            <div class="badge" data-i18n="badge-2p">2 гравці</div>
+            <div class="game-icon">❌⭕</div>
+            <p data-i18n="game-tictactoe">Хрестики-нулики</p>
+        </div>
+
+        <div class="game-card" data-players="2" data-game="pingpong">
+            <div class="badge" data-i18n="badge-2p">2 гравці</div>
+            <div class="game-icon">🏓</div>
+            <p data-i18n="game-pingpong">Пінг-понг</p>
+        </div>
+
+        <div class="game-card" data-players="2" data-game="chess">
+            <div class="badge" data-i18n="badge-2p">2 гравці</div>
+            <div class="game-icon">♟️</div>
+            <p data-i18n="game-chess">Шахи</p>
+        </div>
+        
+        <div class="game-card" data-players="1" data-game="snake">
+            <div class="badge" data-i18n="badge-1p">1 гравець</div>
+            <div class="game-icon">🐍</div>
+            <p data-i18n="game-snake">Змійка</p>
+        </div>
+
+        <div class="game-card" data-players="1" data-game="racing">
+            <div class="badge" data-i18n="badge-1p">1 гравець</div>
+            <div class="game-icon">🏎️</div>
+            <p data-i18n="game-racing">Трафік</p>
+        </div>
+
+        <div class="game-card" data-game="dino" data-players="1">
+            <div class="badge" data-i18n="badge-1p">1 гравець</div>
+            <div class="game-icon">🦖</div>
+            <p data-i18n="game-dino">Динозаврик</p>
+        </div>
+    </main>
+
+    <!-- Модальне вікно НАЛАШТУВАНЬ -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-settings">&times;</span>
+            <h2 data-i18n="settings-title">Налаштування</h2>
+            
+            <div class="setting-row">
+                <label for="lang-select" data-i18n="lang-label">Мова (Language):</label>
+                <select id="lang-select">
+                    <option value="uk">Українська</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <label for="volume-range" data-i18n="volume-label">Гучність звуку:</label>
+                <input type="range" id="volume-range" min="0" max="100" value="50">
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальне вікно ВИБОРУ РЕЖИМУ ТА ІГРИ -->
+    <div id="mode-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-mode">&times;</span>
+            <h2 id="selected-game-title">Назва гри</h2>
+            
+            <div id="game-menu-options">
+                <div class="mode-buttons">
+                    <button id="local-play-btn" class="primary-btn" data-i18n="btn-local">💻 Грати на одному пристрої</button>
+                    <button id="room-toggle-btn" class="secondary-btn" data-i18n="btn-room">🌐 Кімната (грати з другом)</button>
+                </div>
+
+                <div id="room-options" class="hidden">
+                    <hr>
+                    <button id="create-room-btn" class="primary-btn" data-i18n="btn-create-room">Створити кімнату</button>
+                    <div id="room-code-display" class="hidden">
+                        <p><span data-i18n="room-code-text">Код твоєї кімнати:</span> <strong id="generated-code">1234</strong></p>
+                        <small data-i18n="room-wait-text">Передай цей код другу та чекай підключення...</small>
+                    </div>
+
+                    <div class="join-box">
+                        <input type="text" id="join-code-input" data-i18n-placeholder="join-placeholder" placeholder="Введи код кімнати">
+                        <button id="join-room-btn" class="secondary-btn" data-i18n="btn-join">Приєднатися</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-container" class="hidden">
+                <!-- Табло рахунку: Зліва O, Справа X -->
+                <div class="score-board">
+                    <div class="score-box">
+                        <span class="score-label">Гравeць O</span>
+                        <span id="score-o">0</span>
+                    </div>
+                    <div class="score-box">
+                        <span class="score-label">Гравець X</span>
+                        <span id="score-x">0</span>
+                    </div>
+                </div>
+
+                <p id="game-status" data-i18n-turn="turn-text">Хід гравця: X</p>
+                <div class="tic-tac-toe-board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+                <div style="margin-top: 15px;">
+                    <button id="restart-game-btn" class="primary-btn" data-i18n="btn-restart">Заново</button>
+                    <!-- Додаткові написи для онлайн-режиму -->
+                    <div id="restart-info" class="hidden" style="font-size: 12px; color: #666; margin-top: 5px;">
+                        <span id="restart-votes">Голосів за перезапуск: 0/2</span> | 
+                        <span id="room-timer">Закриття кімнати через: 15с</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+            <!-- Аудіоефекти для гри -->
+        <audio id="sound-x" src="VoiceX.m4a" preload="auto"></audio>
+        <audio id="sound-o" src="VoiceO.m4a" preload="auto"></audio>
+        <audio id="sound-pong" src="PingPong.m4a" preload="auto"></audio>
+        <audio id="sound-eat" src="SnakeFoodEating.m4a" preload="auto"></audio>
+        <audio id="sound-horn" src="Horn.mp3" preload="auto"></audio>
+        <audio id="sound-jump" src="Jump.m4a" preload="auto"></audio>
+        <audio id="sound-night" src="Day-night.m4a" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

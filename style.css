@@ -1,0 +1,310 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0;
+    color: #ff5722;
+}
+
+#settings-btn {
+    background: #e0e0e0;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#settings-btn:hover {
+    background: #d5d5d5;
+}
+
+.category-select-container {
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+#category-select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    background: white;
+    cursor: pointer;
+}
+
+/* Сітка для ігор */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+/* Картка гри */
+.game-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Значок гравців (1 або 2) */
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff5722;
+    color: white;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* Іконка / картинка гри */
+.game-icon {
+    font-size: 50px;
+    margin: 15px 0;
+}
+
+.game-card p {
+    margin: 10px 0 0 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* Вирівнювання заголовка по центру */
+.header-spacer {
+    width: 140px;
+}
+
+/* Вспливаючі вікна (Модалки) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+}
+
+.close-btn:hover {
+    color: #000;
+}
+
+.setting-row {
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+}
+
+.mode-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.primary-btn, .secondary-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #ff5722;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #e64a19;
+}
+
+.secondary-btn {
+    background: #eceff1;
+    color: #333;
+}
+
+.secondary-btn:hover {
+    background: #cfd8dc;
+}
+
+#room-options {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.join-box {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.join-box input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#room-code-display {
+    background: #fff3e0;
+    padding: 10px;
+    border-radius: 8px;
+    color: #e65100;
+}
+
+
+
+/* Стилі табло рахунку */
+.score-board {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.score-box {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 8px 15px;
+    width: 42%;
+    text-align: center;
+}
+
+.score-label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 3px;
+}
+
+#score-o, #score-x {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Стилі для ігрового поля хрестиків-нуликів */
+.tic-tac-toe-board {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    grid-template-rows: repeat(3, 80px);
+    gap: 8px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #f0f3f6;
+    border-radius: 12px;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+.cell:hover {
+    background: #cfd8dc;
+}
+
+#game-status {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #ff5722;
+}
+
+#restart-game-btn {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    background: #ff5722;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background 0.2s;
+}
+
+#restart-game-btn:hover {
+    background: #e64a19;
+}
+
+#pong-canvas {
+    background-color: #111;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
