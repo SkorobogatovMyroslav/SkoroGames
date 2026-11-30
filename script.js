@@ -862,6 +862,22 @@ function startPingPong() {
         <div style="display: flex; justify-content: center;">
             <canvas id="pong-canvas" width="820" height="460" style="border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); display: block; max-width: 100%;"></canvas>
         </div>
+
+        <!-- Сенсорні кнопки для 2 гравців під полем -->
+        <div style="display: flex; justify-content: space-between; align-items: center; max-width: 820px; margin: 12px auto 0 auto; padding: 0 10px;">
+            <!-- Кнопки Гравця 1 (Зліва) -->
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button id="p1-up" style="width: 58px; height: 48px; font-size: 1.3rem; background: #ff5722; color: white; border: none; border-radius: 10px; cursor: pointer; user-select: none; touch-action: manipulation;">⬆️</button>
+                <button id="p1-down" style="width: 58px; height: 48px; font-size: 1.3rem; background: #ff5722; color: white; border: none; border-radius: 10px; cursor: pointer; user-select: none; touch-action: manipulation;">⬇️</button>
+            </div>
+
+            <!-- Кнопки Гравця 2 (Справа) -->
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button id="p2-up" style="width: 58px; height: 48px; font-size: 1.3rem; background: #1976d2; color: white; border: none; border-radius: 10px; cursor: pointer; user-select: none; touch-action: manipulation;">⬆️</button>
+                <button id="p2-down" style="width: 58px; height: 48px; font-size: 1.3rem; background: #1976d2; color: white; border: none; border-radius: 10px; cursor: pointer; user-select: none; touch-action: manipulation;">⬇️</button>
+            </div>
+        </div>
+
         <div style="text-align: center; margin-top: 10px; color: #666; font-size: 0.85rem;" data-i18n="pong-controls">
             ${t["pong-controls"]}
         </div>
@@ -898,20 +914,32 @@ function startPingPong() {
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
 
-    // ВИПРАВЛЕНО: тепер ракетка гравця 1 (p1) рухається за дотиком на телефоні
-    canvas.addEventListener('touchmove', (e) => {
-        let rect = canvas.getBoundingClientRect();
-        let touchY = e.touches[0].clientY - rect.top;
-        
-        p1.y = touchY - p1.height / 2;
-        
-        if (p1.y < 0) p1.y = 0;
-        if (p1.y > canvas.height - p1.height) {
-            p1.y = canvas.height - p1.height;
-        }
-        
-        e.preventDefault();
-    }, { passive: false });
+    // Прив'язка утримання сенсорних кнопок до руху ракеток (підтримує мультитач)
+    function bindTouchButton(btnId, keyName) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+
+        const press = (e) => {
+            e.preventDefault();
+            keys[keyName] = true;
+        };
+        const release = (e) => {
+            e.preventDefault();
+            keys[keyName] = false;
+        };
+
+        btn.addEventListener('touchstart', press, { passive: false });
+        btn.addEventListener('touchend', release, { passive: false });
+        btn.addEventListener('touchcancel', release, { passive: false });
+        btn.addEventListener('mousedown', press);
+        btn.addEventListener('mouseup', release);
+        btn.addEventListener('mouseleave', release);
+    }
+
+    bindTouchButton('p1-up', 'touch_p1_up');
+    bindTouchButton('p1-down', 'touch_p1_down');
+    bindTouchButton('p2-up', 'touch_p2_up');
+    bindTouchButton('p2-down', 'touch_p2_down');
 
     function isDown(engChar, ukrChar, code) {
         return keys[engChar] || keys[ukrChar] || keys[code];
@@ -962,10 +990,10 @@ function startPingPong() {
     }
 
     function update() {
-        if (isDown('w', 'ц', 'KeyW')) p1.y -= 7.5;
-        if (isDown('s', 'і', 'KeyS')) p1.y += 7.5;
-        if (keys['arrowup']) p2.y -= 7.5;
-        if (keys['arrowdown']) p2.y += 7.5;
+        if (isDown('w', 'ц', 'KeyW') || keys['touch_p1_up']) p1.y -= 7.5;
+        if (isDown('s', 'і', 'KeyS') || keys['touch_p1_down']) p1.y += 7.5;
+        if (keys['arrowup'] || keys['touch_p2_up']) p2.y -= 7.5;
+        if (keys['arrowdown'] || keys['touch_p2_down']) p2.y += 7.5;
 
         if (p1.y < 0) p1.y = 0;
         if (p1.y > canvas.height - p1.height) p1.y = canvas.height - p1.height;
@@ -995,26 +1023,26 @@ function startPingPong() {
         }
 
         if (
-         ball.x - ball.radius < p1.x + p1.width &&
-         ball.x + ball.radius > p1.x &&
-         ball.y >= p1.y &&
-         ball.y <= p1.y + p1.height
-     ) {
-         ball.xVel = -ball.xVel * 1.05;
-         ball.x = p1.x + p1.width + ball.radius;
-         playBounceSound();
-     }
+            ball.x - ball.radius < p1.x + p1.width &&
+            ball.x + ball.radius > p1.x &&
+            ball.y >= p1.y &&
+            ball.y <= p1.y + p1.height
+        ) {
+            ball.xVel = -ball.xVel * 1.05;
+            ball.x = p1.x + p1.width + ball.radius;
+            playBounceSound();
+        }
 
-     if (
-         ball.x + ball.radius > p2.x &&
-         ball.x - ball.radius < p2.x + p2.width &&
-         ball.y >= p2.y &&
-         ball.y <= p2.y + p2.height
-     ) {
-         ball.xVel = -ball.xVel * 1.05;
-         ball.x = p2.x - ball.radius;
-         playBounceSound();
-     }
+        if (
+            ball.x + ball.radius > p2.x &&
+            ball.x - ball.radius < p2.x + p2.width &&
+            ball.y >= p2.y &&
+            ball.y <= p2.y + p2.height
+        ) {
+            ball.xVel = -ball.xVel * 1.05;
+            ball.x = p2.x - ball.radius;
+            playBounceSound();
+        }
 
         const tr = translations[currentLang];
 
@@ -1116,7 +1144,6 @@ function startPingPong() {
     startNewRound();
     gameLoop();
 }
-
 
 // --- ГРА ЗМІЙКА ---
 function startSnake() {
