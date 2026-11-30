@@ -863,8 +863,8 @@ function startPingPong() {
             <canvas id="pong-canvas" width="820" height="460" style="border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); display: block; max-width: 100%;"></canvas>
         </div>
 
-        <!-- Сенсорні кнопки для 2 гравців під полем -->
-        <div style="display: flex; justify-content: space-between; align-items: center; max-width: 820px; margin: 12px auto 0 auto; padding: 0 10px;">
+        <!-- Сенсорні кнопки для 2 гравців під полем (виводяться тільки на телефонах) -->
+        <div class="mobile-controls" style="display: flex; justify-content: space-between; align-items: center; max-width: 820px; margin: 12px auto 0 auto; padding: 0 10px;">
             <!-- Кнопки Гравця 1 (Зліва) -->
             <div style="display: flex; gap: 10px; align-items: center;">
                 <button id="p1-up" style="width: 58px; height: 48px; font-size: 1.3rem; background: #ff5722; color: white; border: none; border-radius: 10px; cursor: pointer; user-select: none; touch-action: manipulation;">⬆️</button>
@@ -914,7 +914,6 @@ function startPingPong() {
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
 
-    // Прив'язка утримання сенсорних кнопок до руху ракеток (підтримує мультитач)
     function bindTouchButton(btnId, keyName) {
         const btn = document.getElementById(btnId);
         if (!btn) return;
@@ -1028,7 +1027,7 @@ function startPingPong() {
             ball.y >= p1.y &&
             ball.y <= p1.y + p1.height
         ) {
-            ball.xVel = -ball.xVel * 1.05;
+            ball.xVel = -ball.xVel * 1.01;
             ball.x = p1.x + p1.width + ball.radius;
             playBounceSound();
         }
@@ -1039,7 +1038,7 @@ function startPingPong() {
             ball.y >= p2.y &&
             ball.y <= p2.y + p2.height
         ) {
-            ball.xVel = -ball.xVel * 1.05;
+            ball.xVel = -ball.xVel * 1.01;
             ball.x = p2.x - ball.radius;
             playBounceSound();
         }
@@ -1145,6 +1144,7 @@ function startPingPong() {
     gameLoop();
 }
 
+
 // --- ГРА ЗМІЙКА ---
 function startSnake() {
     clearPreviousGame();
@@ -1161,8 +1161,9 @@ function startSnake() {
         <div style="display: flex; justify-content: center;">
             <canvas id="snake-canvas" width="600" height="400" style="background-color: #8bc34a; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); display: block; max-width: 100%;"></canvas>
         </div>
-        <!-- Кнопки керування для телефону (надійніші за свайпи) -->
-        <div style="display: flex; flex-direction: column; align-items: center; margin-top: 10px; gap: 5px;">
+        
+        <!-- Кнопки керування для телефону (виводяться тільки на телефонах) -->
+        <div class="mobile-controls" style="display: flex; flex-direction: column; align-items: center; margin-top: 10px; gap: 5px;">
             <button id="snake-up" style="width: 55px; height: 42px; font-size: 1.2rem; background: #e2e8f0; border: none; border-radius: 8px; cursor: pointer;">⬆️</button>
             <div style="display: flex; gap: 50px;">
                 <button id="snake-left" style="width: 55px; height: 42px; font-size: 1.2rem; background: #e2e8f0; border: none; border-radius: 8px; cursor: pointer;">⬅️</button>
@@ -1170,6 +1171,7 @@ function startSnake() {
             </div>
             <button id="snake-down" style="width: 55px; height: 42px; font-size: 1.2rem; background: #e2e8f0; border: none; border-radius: 8px; cursor: pointer;">⬇️</button>
         </div>
+
         <div style="text-align: center; margin-top: 10px; color: #666; font-size: 0.85rem;" data-i18n="snake-controls">
             ${t["snake-controls"]}
         </div>
@@ -1210,7 +1212,6 @@ function startSnake() {
 
     restartBtn.addEventListener('click', initGame);
 
-    // Додаємо обробку кліків по мобільних кнопках Змійки
     document.getElementById('snake-up').addEventListener('click', () => {
         if (dy === 0 && !changingDirection) { dx = 0; dy = -gridSize; changingDirection = true; }
     });
@@ -1244,7 +1245,7 @@ function startSnake() {
             moveSnake();
             drawSnake();
             main();
-        }, 100);
+        }, 125);
     }
 
     function clearCanvas() {
