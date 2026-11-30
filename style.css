@@ -308,3 +308,15 @@ header h1 {
     max-width: 100%;
     height: auto;
 }
+
+/* За замовчуванням (на комп'ютерах) мобільні кнопки приховані */
+.mobile-controls {
+    display: none !important;
+}
+
+/* Показуємо кнопки ТІЛЬКИ на телефонах (коли ширина екрана менша за 768 пікселів) */
+@media (max-width: 768px) {
+    .mobile-controls {
+        display: flex !important; /* або block, залежно від твого верстування */
+    }
+}
