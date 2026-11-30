@@ -1379,7 +1379,7 @@ function startRacing() {
 
         <!-- Повзунок керування знизу -->
         <div style="max-width: 420px; margin: 14px auto 4px auto; padding: 0 10px;">
-            <input type="range" id="car-slider" min="0" max="100" value="50" style="width: 100%; height: 28px; cursor: grab; accent-color: #2196f3;">
+            <input type="range" id="car-slider" min="0" max="100" value="50" style="width: 100%; height: 28px; cursor: grab; accent-color: #2196f3; touch-action: none;">
         </div>
         <div style="text-align: center; color: #666; font-size: 0.85rem;" data-i18n="racing-controls">
             ${t["racing-controls"]}
