@@ -898,17 +898,16 @@ function startPingPong() {
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
 
+    // ВИПРАВЛЕНО: тепер ракетка гравця 1 (p1) рухається за дотиком на телефоні
     canvas.addEventListener('touchmove', (e) => {
         let rect = canvas.getBoundingClientRect();
         let touchY = e.touches[0].clientY - rect.top;
         
-        // Рухаємо ракетку гравця за пальцем (центруємо по вертикалі)
-        playerPaddle.y = touchY - playerPaddle.height / 2;
+        p1.y = touchY - p1.height / 2;
         
-        // Обмежуємо, щоб ракетка не вилітав за межі поля
-        if (playerPaddle.y < 0) playerPaddle.y = 0;
-        if (playerPaddle.y > canvas.height - playerPaddle.height) {
-            playerPaddle.y = canvas.height - playerPaddle.height;
+        if (p1.y < 0) p1.y = 0;
+        if (p1.y > canvas.height - p1.height) {
+            p1.y = canvas.height - p1.height;
         }
         
         e.preventDefault();
@@ -1135,6 +1134,15 @@ function startSnake() {
         <div style="display: flex; justify-content: center;">
             <canvas id="snake-canvas" width="600" height="400" style="background-color: #8bc34a; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); display: block; max-width: 100%;"></canvas>
         </div>
+        <!-- Кнопки керування для телефону (надійніші за свайпи) -->
+        <div style="display: flex; flex-direction: column; align-items: center; margin-top: 10px; gap: 5px;">
+            <button id="snake-up" style="width: 55px; height: 42px; font-size: 1.2rem; background: #e2e8f0; border: none; border-radius: 8px; cursor: pointer;">⬆️</button>
+            <div style="display: flex; gap: 50px;">
+                <button id="snake-left" style="width: 55px; height: 42px; font-size: 1.2rem; background: #e2e8f0; border: none; border-radius: 8px; cursor: pointer;">⬅️</button>
+                <button id="snake-right" style="width: 55px; height: 42px; font-size: 1.2rem; background: #e2e8f0; border: none; border-radius: 8px; cursor: pointer;">➡️</button>
+            </div>
+            <button id="snake-down" style="width: 55px; height: 42px; font-size: 1.2rem; background: #e2e8f0; border: none; border-radius: 8px; cursor: pointer;">⬇️</button>
+        </div>
         <div style="text-align: center; margin-top: 10px; color: #666; font-size: 0.85rem;" data-i18n="snake-controls">
             ${t["snake-controls"]}
         </div>
@@ -1175,45 +1183,19 @@ function startSnake() {
 
     restartBtn.addEventListener('click', initGame);
 
-    let touchStartX = 0;
-    let touchStartY = 0;
-
-    canvas.addEventListener('touchstart', (e) => {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        e.preventDefault();
-    }, { passive: false });
-
-    canvas.addEventListener('touchend', (e) => {
-        if (!touchStartX || !touchStartY) return;
-
-        let touchEndX = e.changedTouches[0].clientX;
-        let touchEndY = e.changedTouches[0].clientY;
-
-        let diffX = touchEndX - touchStartX;
-        let diffY = touchEndY - touchStartY;
-
-        // Визначаємо, куди свайпнули сильніше (по горизонталі чи вертикалі)
-        if (Math.abs(diffX) > Math.abs(diffY)) {
-            // Горизонтальний свайп
-            if (diffX > 30 && dx === 0) {
-                dx = grid; dy = 0; // Вправо
-            } else if (diffX < -30 && dx === 0) {
-                dx = -grid; dy = 0; // Вліво
-            }
-        } else {
-            // Вертикальний свайп
-            if (diffY > 30 && dy === 0) {
-                dx = 0; dy = grid; // Вниз
-            } else if (diffY < -30 && dy === 0) {
-                dx = 0; dy = -grid; // Вгору
-            }
-        }
-
-        touchStartX = 0;
-        touchStartY = 0;
-        e.preventDefault();
-    }, { passive: false });
+    // Додаємо обробку кліків по мобільних кнопках Змійки
+    document.getElementById('snake-up').addEventListener('click', () => {
+        if (dy === 0 && !changingDirection) { dx = 0; dy = -gridSize; changingDirection = true; }
+    });
+    document.getElementById('snake-down').addEventListener('click', () => {
+        if (dy === 0 && !changingDirection) { dx = 0; dy = gridSize; changingDirection = true; }
+    });
+    document.getElementById('snake-left').addEventListener('click', () => {
+        if (dx === 0 && !changingDirection) { dx = -gridSize; dy = 0; changingDirection = true; }
+    });
+    document.getElementById('snake-right').addEventListener('click', () => {
+        if (dx === 0 && !changingDirection) { dx = gridSize; dy = 0; changingDirection = true; }
+    });
 
     spawnFood();
     const handleSnakeKeydown = (event) => changeDirection(event);
@@ -1460,11 +1442,10 @@ function startRacing() {
 
         if (hornStatusTimeout) clearTimeout(hornStatusTimeout);
 
-        // Якщо машина попереду є і вона близько — ось тоді пібікаємо, мигаємо фарами і діємо!
         if (closestEnemy && minDistance < 250) {
-            playHornSound(); // Звук лунає тільки тут
+            playHornSound();
             lastHornTime = now;
-            player.flashTimer = 15; // Фари мигають
+            player.flashTimer = 15;
 
             let currentLane = Math.round((closestEnemy.targetX - roadMargin) / laneWidth);
             let targetLane = currentLane;
@@ -1504,7 +1485,6 @@ function startRacing() {
                 }
             }, 2000);
         } else {
-            // Якщо машин попереду немає, кулдаун НЕ витрачається, але виводиться текст (і звук не грає)
             statusEl.textContent = tr["racing-horn-none"];
             statusEl.style.color = '#666';
 
@@ -1679,7 +1659,6 @@ function startRacing() {
             ctx.fillStyle = colors.roof;
             ctx.fillRect(-w / 2 + 5, -h / 2 + 25, w - 10, 20);
 
-            // Фари з ефектом мигання для гравця
             if (isPlayer && player.flashTimer > 0) {
                 ctx.fillStyle = '#ffff00';
                 ctx.fillRect(-w / 2 + 2, -h / 2 - 2, 8, 4);
@@ -1870,7 +1849,7 @@ function startDino() {
     let clouds = [];
     let spawnTimer = 0;
     let nightTransition = 0;
-    let lastTargetNight = 0; // Змінна для відстеження зміни теми день/ніч
+    let lastTargetNight = 0;
 
     let dino = {
         x: 50,
@@ -1883,7 +1862,6 @@ function startDino() {
         isGrounded: true
     };
 
-    // Функції відтворення нових звуків
     function playJumpSound() {
         const soundElement = document.getElementById('sound-jump');
         if (soundElement) {
@@ -1914,7 +1892,7 @@ function startDino() {
         if (dino.isGrounded) {
             dino.vy = dino.jumpPower;
             dino.isGrounded = false;
-            playJumpSound(); // 🦖 Звук стрибка
+            playJumpSound();
         }
     }
 
@@ -1998,10 +1976,9 @@ function startDino() {
 
         let targetNight = (Math.floor(score / 25) % 2 === 1) ? 1 : 0;
         
-        // Перевіряємо, чи змінився цільовий стан (день/ніч), і відтворюємо звук
         if (targetNight !== lastTargetNight) {
             lastTargetNight = targetNight;
-            playNightSound(); // 🌙☀️ Звук зміни дня/ночі
+            playNightSound();
         }
 
         if (nightTransition < targetNight) {
