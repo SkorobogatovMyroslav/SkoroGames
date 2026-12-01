@@ -1442,31 +1442,12 @@ function startRacing() {
         player.targetX = minX + percent * (maxX - minX);
     }
 
-    // Захищений обробник пересування повзунка для мобільних та ПК
-    function handleSliderMove(e) {
-        e.preventDefault(); 
-        
-        let clientX;
-        if (e.touches && e.touches.length > 0) {
-            clientX = e.touches[0].clientX;
-        } else if (e.clientX !== undefined) {
-            clientX = e.clientX;
-        } else {
-            return;
-        }
-
-        const rect = slider.getBoundingClientRect();
-        let offsetX = clientX - rect.left;
-        let percent = offsetX / rect.width;
-        percent = Math.max(0, Math.min(1, percent));
-        
-        slider.value = percent * 100;
-        updateTargetFromSlider();
-    }
-
+    // Прив'язка подій для плавного керування на ПК та телефонах
     slider.addEventListener('input', updateTargetFromSlider);
-    slider.addEventListener('touchstart', handleSliderMove, { passive: false });
-    slider.addEventListener('touchmove', handleSliderMove, { passive: false });
+    slider.addEventListener('touchmove', (e) => {
+        e.preventDefault(); // Запобігає скролу сторінки під час руху пальця по повзунку
+        updateTargetFromSlider();
+    }, { passive: false });
 
     function tryUseHorn() {
         const tr = translations[currentLang];
