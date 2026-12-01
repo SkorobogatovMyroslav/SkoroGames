@@ -320,3 +320,11 @@ header h1 {
         display: flex !important; /* або block, залежно від твого верстування */
     }
 }
+
+/* Повністю вимикає жести масштабування та прокручування для мобільних кнопок та канвасу */
+button, canvas {
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
