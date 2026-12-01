@@ -56,7 +56,43 @@ const translations = {
         "dino-score": "Рахунок:",
         "dino-status": "Плигай!",
         "dino-game-over": "Гра закінчена! Твій рахунок: ",
-        "dino-controls": "Керування: Пробіл, Стрілка Вгору або клік мишкою"
+        "dino-controls": "Керування: Пробіл, Стрілка Вгору або клік мишкою",
+        "sweeper-title": "Сапер",
+        "sweeper-mines": "Міни:",
+        "sweeper-flags": "Прапорці:",
+        "sweeper-status": "Гра триває",
+        "sweeper-win": "Перемога! 🏆",
+        "sweeper-game-over": "Вибух! Гра закінчена 💥",
+        "sweeper-restart": "Заново",
+        "sweeper-controls": "Клік — відкрити клітинку, правий клік / довгий тап — поставити прапорець.",
+        "game-flappy": "Потужноліт",
+        "flappy-score": "Рахунок:",
+        "flappy-status": "Тисни Пробіл або клікай для зльоту!",
+        "flappy-game-over": "Аварія! Твій рахунок: ",
+        "flappy-restart": "Заново",
+        "flappy-controls": "Керування: Клік мишкою або тап по екрану",
+        "game-billiards": "Міні-Більярд",
+        "billiards-score": "Забито куль:",
+        "billiards-status": "Цілись і тягни кий для удару!",
+        "billiards-restart": "Заново",
+        "billiards-controls": "Керування: Затисни мишку/палець на кулі, відтягни назад для сили й відпусти.",
+        "billiards-potted": "Забито: ",
+        "billiards-strokes": "Рахунок: ",
+        "billiards-penalty": "Біла куля в лузі! Штраф +2 очки.",
+        "billiards-win": "Перемога! Твій рахунок: ",
+        "chess-turn-white": "♔ Хід білих",
+        "chess-turn-black": "♚ Хід чорних",
+        "chess-restart": "Заново",
+        "chess-captured-white": "Забрані білі:",
+        "chess-captured-black": "Забрані чорні:",
+        "chess-check": "— ШАХ! ⚠️",
+        "chess-mate-white": "Чорні перемогли матом! 🎉",
+        "chess-mate-black": "Білі перемогли матом! 🎉",
+        "chess-stalemate": "Пат! Нічия 🤝",
+        "chess-time-white": "Час білих вийшов! Чорні перемогли ⏱️🎉",
+        "chess-time-black": "Час чорних вийшов! Білі перемогли ⏱️🎉",
+        "chess-promo-title": "Вибери фігуру для пішака:",
+        "chess-hint": "Натисни на фігуру, щоб побачити можливі ходи."
     },
     en: {
         "site-title": "SkoroGames",
@@ -114,7 +150,43 @@ const translations = {
         "dino-score": "Score:",
         "dino-status": "Jump!",
         "dino-game-over": "Game over! Your score: ",
-        "dino-controls": "Controls: Space, Up Arrow or mouse click"
+        "dino-controls": "Controls: Space, Up Arrow or mouse click",
+        "sweeper-title": "Minesweeper",
+        "sweeper-mines": "Mines:",
+        "sweeper-flags": "Flags:",
+        "sweeper-status": "Game in progress",
+        "sweeper-win": "Victory! 🏆",
+        "sweeper-game-over": "Boom! Game Over 💥",
+        "sweeper-restart": "Restart",
+        "sweeper-controls": "Click — open cell, right click / long press — place flag.",
+        "game-flappy": "Potuzhnolit",
+        "flappy-score": "Score:",
+        "flappy-status": "Press Space or click to fly!",
+        "flappy-game-over": "Crash! Your score: ",
+        "flappy-restart": "Restart",
+        "flappy-controls": "Controls: Click or tap the screen",
+        "game-billiards": "Mini Billiards",
+        "billiards-score": "Balls potted:",
+        "billiards-status": "Aim and pull back cue to shoot!",
+        "billiards-restart": "Restart",
+        "billiards-controls": "Controls: Drag back from the cue ball and release.",
+        "billiards-potted": "Potted: ",
+        "billiards-strokes": "Score: ",
+        "billiards-penalty": "Cue ball in pocket! Penalty +2 points.",
+        "billiards-win": "Victory! Your score: ",
+        "chess-turn-white": "♔ White's turn",
+        "chess-turn-black": "♚ Black's turn",
+        "chess-restart": "Restart",
+        "chess-captured-white": "Captured white:",
+        "chess-captured-black": "Captured black:",
+        "chess-check": "— CHECK! ⚠️",
+        "chess-mate-white": "Black wins by checkmate! 🎉",
+        "chess-mate-black": "White wins by checkmate! 🎉",
+        "chess-stalemate": "Stalemate! Draw 🤝",
+        "chess-time-white": "White's time is up! Black wins ⏱️🎉",
+        "chess-time-black": "Black's time is up! White wins ⏱️🎉",
+        "chess-promo-title": "Choose promotion piece:",
+        "chess-hint": "Click a piece to see possible moves."
     }
 };
 
@@ -275,6 +347,28 @@ function playNightSound() {
     }
 }
 
+function playChessMoveSound() {
+    const soundElement = document.getElementById('move-sound');
+    if (soundElement) {
+        soundElement.volume = gameVolume / 100;
+        soundElement.currentTime = 0;
+        soundElement.play().catch(error => {
+            console.log("Автозапуск звуку заблоковано браузером:", error);
+        });
+    }
+}
+
+function playBilliardsSound() {
+    const soundElement = document.getElementById('sound-billiards'); // або використати 'sound-pong'
+    if (soundElement) {
+        soundElement.volume = gameVolume / 100;
+        soundElement.currentTime = 0;
+        soundElement.play().catch(error => {
+            console.log("Автозапуск звуку заблоковано браузером:", error);
+        });
+    }
+}
+
 function removeLine() {
     const existingLine = document.getElementById('winning-line');
     if (existingLine) existingLine.remove();
@@ -426,9 +520,12 @@ gameCards.forEach(card => {
             startPingPong();
         } 
         else if (gameId === 'chess') {
-            alert(gameName + translations[currentLang]["dev-msg"]);
-            modeModal.classList.add('hidden');
-        } 
+            clearPreviousGame();
+            gameMenuOptions.classList.add('hidden');
+            gameContainer.classList.remove('hidden');
+            if (restartInfo) restartInfo.classList.add('hidden');
+            startChess();
+        }
         else if (gameId === 'snake') {
             clearPreviousGame();
             gameMenuOptions.classList.add('hidden');
@@ -449,6 +546,27 @@ gameCards.forEach(card => {
             gameContainer.classList.remove('hidden');
             if (restartInfo) restartInfo.classList.add('hidden');
             startDino();
+        }
+        else if (gameId === 'sweeper') {
+            clearPreviousGame();
+            gameMenuOptions.classList.add('hidden');
+            gameContainer.classList.remove('hidden');
+            if (restartInfo) restartInfo.classList.add('hidden');
+            startMinesweeper();
+        }
+        else if (gameId === 'flappy') {
+            clearPreviousGame();
+            gameMenuOptions.classList.add('hidden');
+            gameContainer.classList.remove('hidden');
+            if (restartInfo) restartInfo.classList.add('hidden');
+            startFlappy();
+        }
+        else if (gameId === 'billiards') {
+            clearPreviousGame();
+            gameMenuOptions.classList.add('hidden');
+            gameContainer.classList.remove('hidden');
+            if (restartInfo) restartInfo.classList.add('hidden');
+            startBilliards();
         }
     });
 });
@@ -2165,6 +2283,1449 @@ function startDino() {
                 currentAnimationId = requestAnimationFrame(gameLoop);
             }
         }
+    }
+
+    initGame();
+}
+
+
+
+
+
+// --- ГРА САПЕР ---
+function startMinesweeper() {
+    clearPreviousGame();
+    const t = translations[currentLang];
+
+    gameContainer.innerHTML = `
+        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 10px; background: #f8f9fa; padding: 10px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold;">
+            <div style="background: white; padding: 6px 14px; border-radius: 8px; border: 1px solid #ddd; font-size: 0.95rem; color: #d32f2f;">
+                <span data-i18n="sweeper-flags">${t["sweeper-flags"] || "Прапорці:"}</span> <span id="sweeper-flags-count">50</span> / 50
+            </div>
+            <div id="sweeper-status" style="font-size: 0.95rem; color: #333;" data-i18n="sweeper-status">${t["sweeper-status"] || "Гра триває"}</div>
+            <button id="sweeper-restart-btn" style="background: #ff5722; color: white; border: none; padding: 6px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.9rem;" data-i18n="sweeper-restart">${t["sweeper-restart"] || "Заново"}</button>
+        </div>
+
+        <div style="display: flex; justify-content: center; overflow-x: auto; max-width: 100%;">
+            <div id="sweeper-board" style="display: grid; grid-template-columns: repeat(15, 22px); grid-template-rows: repeat(15, 22px); gap: 2px; background: #90a4ae; padding: 6px; border-radius: 8px; touch-action: manipulation;"></div>
+        </div>
+
+        <div style="text-align: center; color: #666; font-size: 0.85rem; margin-top: 10px;" data-i18n="sweeper-controls">
+            ${t["sweeper-controls"] || "Клік — відкрити клітинку, правий клік / довгий тап — поставити прапорець."}
+        </div>
+    `;
+
+    const boardEl = document.getElementById('sweeper-board');
+    const statusEl = document.getElementById('sweeper-status');
+    const flagsCountEl = document.getElementById('sweeper-flags-count');
+    const restartBtn = document.getElementById('sweeper-restart-btn');
+
+    const rows = 15;
+    const cols = 15;
+    const totalMines = 50;
+
+    let board = [];
+    let gameOver = false;
+    let flagsCount = 0;
+    let revealedCount = 0;
+    let firstClick = true;
+
+    function initBoard() {
+        board = [];
+        gameOver = false;
+        flagsCount = 0;
+        revealedCount = 0;
+        firstClick = true;
+        statusEl.textContent = t["sweeper-status"] || "Гра триває";
+        statusEl.style.color = '#333';
+        flagsCountEl.textContent = totalMines;
+        boardEl.innerHTML = '';
+
+        for (let r = 0; r < rows; r++) {
+            let row = [];
+            for (let c = 0; c < cols; c++) {
+                let cell = {
+                    r: r,
+                    c: c,
+                    isMine: false,
+                    revealed: false,
+                    flagged: false,
+                    neighborMines: 0,
+                    element: null
+                };
+
+                const cellDiv = document.createElement('div');
+                cellDiv.style.width = '22px';
+                cellDiv.style.height = '22px';
+                // Висококонтрастний вигляд закритих клітинок (опуклі, сірі)
+                cellDiv.style.backgroundColor = '#b0bec5';
+                cellDiv.style.borderRadius = '3px';
+                cellDiv.style.display = 'flex';
+                cellDiv.style.alignItems = 'center';
+                cellDiv.style.justifyContent = 'center';
+                cellDiv.style.fontSize = '12px';
+                cellDiv.style.fontWeight = 'bold';
+                cellDiv.style.cursor = 'pointer';
+                cellDiv.style.userSelect = 'none';
+                cellDiv.style.boxShadow = 'inset 0 2px 0 rgba(255,255,255,0.8), inset 0 -2px 0 rgba(0,0,0,0.3)';
+
+                cellDiv.addEventListener('click', () => handleCellClick(cell));
+                cellDiv.addEventListener('contextmenu', (e) => {
+                    e.preventDefault();
+                    handleCellRightClick(cell);
+                });
+
+                let pressTimer = null;
+                cellDiv.addEventListener('touchstart', (e) => {
+                    pressTimer = setTimeout(() => {
+                        e.preventDefault();
+                        handleCellRightClick(cell);
+                    }, 400);
+                });
+                cellDiv.addEventListener('touchend', () => {
+                    clearTimeout(pressTimer);
+                });
+
+                boardEl.appendChild(cellDiv);
+                cell.element = cellDiv;
+                row.push(cell);
+            }
+            board.push(row);
+        }
+    }
+
+    function placeMines(avoidR, avoidC) {
+        let placed = 0;
+        while (placed < totalMines) {
+            let rr = Math.floor(Math.random() * rows);
+            let cc = Math.floor(Math.random() * cols);
+
+            if (Math.abs(rr - avoidR) <= 1 && Math.abs(cc - avoidC) <= 1) continue;
+
+            if (!board[rr][cc].isMine) {
+                board[rr][cc].isMine = true;
+                placed++;
+            }
+        }
+
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                if (board[r][c].isMine) continue;
+                let mines = 0;
+                for (let dr = -1; dr <= 1; dr++) {
+                    for (let dc = -1; dc <= 1; dc++) {
+                        let nr = r + dr;
+                        let nc = c + dc;
+                        if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && board[nr][nc].isMine) {
+                            mines++;
+                        }
+                    }
+                }
+                board[r][c].neighborMines = mines;
+            }
+        }
+    }
+
+    function handleCellClick(cell) {
+        if (gameOver || cell.revealed || cell.flagged) return;
+
+        if (firstClick) {
+            placeMines(cell.r, cell.c);
+            firstClick = false;
+        }
+
+        if (cell.isMine) {
+            cell.revealed = true;
+            cell.element.style.backgroundColor = '#f44336';
+            cell.element.style.boxShadow = 'none';
+            cell.element.textContent = '💣';
+            endGame(false);
+            return;
+        }
+
+        revealCell(cell);
+        checkWin();
+    }
+
+    // Повноцінна рекурсивна функція для каскадного розчищення порожніх ділянок до цифр
+    function revealCell(cell) {
+        if (cell.revealed || cell.flagged) return;
+        cell.revealed = true;
+        revealedCount++;
+
+        // Висококонтрастний стиль відкритих клітинок
+        cell.element.style.backgroundColor = '#eceff1';
+        cell.element.style.boxShadow = 'inset 0 1px 2px rgba(0,0,0,0.15)';
+
+        if (cell.neighborMines > 0) {
+            cell.element.textContent = cell.neighborMines;
+            // Яскраві кольори для цифр (як у класичному Сапері)
+            const colors = ['', '#206fe7', '#33a73a', '#d62323', '#4f2780', '#e65100', '#006064', '#212121', '#616161'];
+            cell.element.style.color = colors[cell.neighborMines] || '#333';
+        } else {
+            cell.element.textContent = '';
+            // Рекурсивно відкриваємо сусідів, якщо навколо 0 мін
+            for (let dr = -1; dr <= 1; dr++) {
+                for (let dc = -1; dc <= 1; dc++) {
+                    let nr = cell.r + dr;
+                    let nc = cell.c + dc;
+                    if (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
+                        let neighbor = board[nr][nc];
+                        if (!neighbor.revealed && !neighbor.flagged) {
+                            revealCell(neighbor);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    function handleCellRightClick(cell) {
+        if (gameOver || cell.revealed) return;
+
+        cell.flagged = !cell.flagged;
+        if (cell.flagged) {
+            flagsCount++;
+            cell.element.textContent = '🚩';
+        } else {
+            flagsCount--;
+            cell.element.textContent = '';
+        }
+
+        flagsCountEl.textContent = totalMines - flagsCount;
+    }
+
+    function endGame(isWin) {
+        gameOver = true;
+        if (isWin) {
+            statusEl.textContent = t["sweeper-win"] || "Перемога! 🏆";
+            statusEl.style.color = '#2e7d32';
+        } else {
+            statusEl.textContent = t["sweeper-game-over"] || "Вибух! Гра закінчена 💥";
+            statusEl.style.color = '#d32f2f';
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    if (board[r][c].isMine) {
+                        board[r][c].element.style.backgroundColor = '#ffcdd2';
+                        board[r][c].element.style.boxShadow = 'none';
+                        board[r][c].element.textContent = '💣';
+                    }
+                }
+            }
+        }
+    }
+
+    function checkWin() {
+        if (revealedCount === (rows * cols - totalMines)) {
+            endGame(true);
+        }
+    }
+
+    restartBtn.addEventListener('click', initBoard);
+    initBoard();
+}
+
+
+
+
+
+// --- ГРА ПОТУЖНОЛІТ (FLAPPY BIRD) ---
+function startFlappy() {
+    clearPreviousGame();
+    const t = translations[currentLang];
+
+    gameContainer.innerHTML = `
+        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 8px; background: #f8f9fa; padding: 8px 10px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold;">
+            <div style="background: white; padding: 4px 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; color: #1976d2;">
+                <span data-i18n="flappy-score">${t["flappy-score"] || "Рахунок:"}</span> <span id="flappy-score">0</span>
+            </div>
+            <div id="flappy-status" style="font-size: 0.9rem; color: #333;" data-i18n="flappy-status">${t["flappy-status"] || "Тисни Пробіл або клікай для зльоту!"}</div>
+            <button id="flappy-restart-btn" style="background: #ff5722; color: white; border: none; padding: 5px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem;" data-i18n="snake-restart-btn">${t["snake-restart-btn"] || "Заново"}</button>
+        </div>
+
+        <div style="display: flex; justify-content: center;">
+            <canvas id="flappy-canvas" width="400" height="420" style="border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); display: block; max-width: 100%; background: #70c5ce; cursor: pointer; touch-action: manipulation;"></canvas>
+        </div>
+
+        <div style="text-align: center; margin-top: 8px; color: #666; font-size: 0.8rem;" data-i18n="flappy-controls">
+            ${t["flappy-controls"] || "Керування: Клік мишкою, тап по екрану або Пробіл"}
+        </div>
+    `;
+
+    const canvas = document.getElementById('flappy-canvas');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('flappy-score');
+    const statusEl = document.getElementById('flappy-status');
+    const restartBtn = document.getElementById('flappy-restart-btn');
+
+    let score = 0;
+    let isGameOver = false;
+    let pipes = [];
+    let clouds = [
+        { x: 60, y: 100 },
+        { x: 230, y: 60 },
+        { x: 360, y: 130 }
+    ];
+    let spawnTimer = 0;
+
+    let bird = {
+        x: 80,
+        y: 170,
+        width: 60,
+        height: 38,
+        gravity: 0.42,
+        lift: -7.5,
+        velocity: 0
+    };
+
+    function flap() {
+        if (isGameOver) {
+            initGame();
+            return;
+        }
+        bird.velocity = bird.lift;
+        playJumpSound();
+    }
+
+    const handleKey = (e) => {
+        if (e.code === 'Space' || e.code === 'ArrowUp') {
+            e.preventDefault();
+            flap();
+        }
+    };
+    window.addEventListener('keydown', handleKey);
+    canvas.addEventListener('click', flap);
+    canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        flap();
+    }, { passive: false });
+
+    function initGame() {
+        score = 0;
+        isGameOver = false;
+        pipes = [];
+        spawnTimer = 0;
+        bird.y = 170;
+        bird.velocity = 0;
+
+        scoreEl.textContent = score;
+        statusEl.textContent = t["flappy-status"] || "Злітаємо!";
+        statusEl.style.color = '#333';
+
+        if (currentAnimationId) cancelAnimationFrame(currentAnimationId);
+        gameLoop();
+    }
+
+    restartBtn.addEventListener('click', initGame);
+
+    function spawnPipe() {
+        const gapHeight = 135;
+        const minHeight = 40;
+        const maxHeight = canvas.height - gapHeight - 80;
+        const topHeight = Math.floor(Math.random() * (maxHeight - minHeight + 1)) + minHeight;
+
+        pipes.push({
+            x: canvas.width,
+            top: topHeight,
+            bottom: canvas.height - topHeight - gapHeight,
+            width: 55,
+            passed: false
+        });
+    }
+
+    function update() {
+        if (isGameOver) return;
+
+        bird.velocity += bird.gravity;
+        bird.y += bird.velocity;
+
+        if (bird.y + bird.height >= canvas.height - 30) {
+            bird.y = canvas.height - 30 - bird.height;
+            triggerGameOver();
+        }
+        if (bird.y <= 0) {
+            bird.y = 0;
+            bird.velocity = 0;
+        }
+
+        clouds.forEach(c => {
+            c.x -= 1;
+            if (c.x < -60) {
+                c.x = canvas.width + 50;
+                c.y = 30 + Math.random() * 100;
+            }
+        });
+
+        spawnTimer++;
+        if (spawnTimer > 100) {
+            spawnPipe();
+            spawnTimer = 0;
+        }
+
+        for (let i = pipes.length - 1; i >= 0; i--) {
+            let p = pipes[i];
+            p.x -= 3;
+
+            if (!p.passed && p.x + p.width < bird.x) {
+                score++;
+                scoreEl.textContent = score;
+                p.passed = true;
+            }
+
+            if (
+                bird.x + 6 < p.x + p.width &&
+                bird.x + bird.width - 6 > p.x &&
+                (bird.y + 4 < p.top || bird.y + bird.height - 4 > canvas.height - p.bottom)
+            ) {
+                triggerGameOver();
+            }
+
+            if (p.x + p.width < 0) {
+                pipes.splice(i, 1);
+            }
+        }
+    }
+
+    function triggerGameOver() {
+        isGameOver = true;
+        statusEl.textContent = (t["flappy-game-over"] || "Аварія! Твій рахунок: ") + score;
+        statusEl.style.color = '#d32f2f';
+    }
+
+    function draw() {
+        // Небо
+        ctx.fillStyle = '#70c5ce';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Хмари
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        clouds.forEach(c => {
+            ctx.beginPath();
+            ctx.arc(c.x, c.y + 6, 18, 0, Math.PI * 2);
+            ctx.arc(c.x + 16, c.y, 22, 0, Math.PI * 2);
+            ctx.arc(c.x + 35, c.y + 6, 16, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        // Труби
+        pipes.forEach(p => {
+            ctx.fillStyle = '#73bf2e';
+            ctx.strokeStyle = '#558022';
+            ctx.lineWidth = 3;
+
+            ctx.fillRect(p.x, 0, p.width, p.top);
+            ctx.strokeRect(p.x, 0, p.width, p.top);
+
+            ctx.fillRect(p.x, canvas.height - p.bottom, p.width, p.bottom);
+            ctx.strokeRect(p.x, canvas.height - p.bottom, p.width, p.bottom);
+        });
+
+        // Земля
+        ctx.fillStyle = '#ded895';
+        ctx.fillRect(0, canvas.height - 30, canvas.width, 30);
+        ctx.fillStyle = '#558022';
+        ctx.fillRect(0, canvas.height - 30, canvas.width, 8);
+
+        // --- МАЛЮЄМО ПОТУЖНОЛІТ ---
+        ctx.save();
+        ctx.translate(bird.x + bird.width / 2, bird.y + bird.height / 2);
+        
+        let rotation = Math.min(Math.PI / 4, Math.max(-Math.PI / 4, bird.velocity * 0.04));
+        ctx.rotate(rotation);
+
+        // 1. Зелена кофта пілота (на задньому плані)
+        ctx.fillStyle = '#2e7d32';
+        ctx.fillRect(-14, -bird.height / 2 - 2, 14, 16);
+
+        // 2. Голова пілота (на задньому плані)
+        ctx.fillStyle = '#d7ccc8';
+        ctx.beginPath();
+        ctx.arc(-7, -bird.height / 2 - 6, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#4e342e';
+        ctx.beginPath();
+        ctx.arc(-7, -bird.height / 2 - 8, 7, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(-11, -bird.height / 2 - 6, 5, 6);
+
+        // 3. Корпус-бочка (синій верх, жовтий низ)
+        ctx.fillStyle = '#1976d2';
+        ctx.fillRect(-bird.width / 2, -bird.height / 2 + 4, bird.width - 10, 16);
+        ctx.fillStyle = '#fbc02d';
+        ctx.fillRect(-bird.width / 2, -bird.height / 2 + 20, bird.width - 10, 12);
+
+        // 4. Коричневі крила та стійки
+        ctx.fillStyle = '#5d4037';
+        ctx.fillRect(bird.width / 2 - 32, -bird.height / 2 - 2, 18, 4);
+        ctx.fillRect(bird.width / 2 - 22, -bird.height / 2 + 2, 4, 18);
+
+        // 5. Пропелер (спереду посередині корпусу бочки, стаціонарний)
+        ctx.fillStyle = '#212121';
+        ctx.fillRect(bird.width / 2 - 10, -bird.height / 2 + 2, 4, 32);
+        ctx.fillStyle = '#5d4037';
+        ctx.fillRect(bird.width / 2 - 6, -bird.height / 2 + 15, 4, 6);
+
+        ctx.restore();
+    }
+
+    function gameLoop() {
+        if (!gameContainer.classList.contains('hidden') && document.getElementById('flappy-canvas')) {
+            update();
+            draw();
+            if (!isGameOver) {
+                currentAnimationId = requestAnimationFrame(gameLoop);
+            }
+        }
+    }
+
+    initGame();
+}
+
+
+
+
+
+// --- ГРА МІНІ-БІЛЬЯРД ---
+function startBilliards() {
+    clearPreviousGame();
+    const t = translations[currentLang];
+
+    gameContainer.innerHTML = `
+        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 8px; background: #f8f9fa; padding: 8px 10px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold; flex-wrap: wrap; gap: 6px;">
+            <div style="background: white; padding: 4px 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 0.9rem; color: #2e7d32;">
+                <span data-i18n="billiards-potted">${t["billiards-potted"] || "Забито: "}</span><span id="billiards-score">0</span> / 6
+            </div>
+            <div style="background: white; padding: 4px 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 0.9rem; color: #d32f2f;">
+                <span data-i18n="billiards-strokes">${t["billiards-strokes"] || "Рахунок: "}</span><span id="billiards-strokes">0</span>
+            </div>
+            <button id="billiards-restart-btn" style="background: #ff5722; color: white; border: none; padding: 5px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem;" data-i18n="billiards-restart">${t["billiards-restart"] || "Заново"}</button>
+        </div>
+        
+        <div id="billiards-status" style="text-align: center; margin-bottom: 6px; font-size: 0.9rem; font-weight: bold; color: #333;" data-i18n="billiards-status">${t["billiards-status"] || "Цілись і тягни кий для удару!"}</div>
+
+        <div style="display: flex; justify-content: center;">
+            <canvas id="billiards-canvas" width="440" height="300" style="border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); display: block; max-width: 100%; background: #1b5e20; cursor: pointer; touch-action: none; border: 6px solid #3e2723;"></canvas>
+        </div>
+
+        <div style="text-align: center; margin-top: 8px; color: #666; font-size: 0.8rem;" data-i18n="billiards-controls">
+            ${t["billiards-controls"] || "Керування: Затисни на білій кулі, відтягни назад і відпусти для удару."}
+        </div>
+    `;
+
+    const canvas = document.getElementById('billiards-canvas');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('billiards-score');
+    const strokesEl = document.getElementById('billiards-strokes');
+    const statusEl = document.getElementById('billiards-status');
+    const restartBtn = document.getElementById('billiards-restart-btn');
+
+    const table = {
+        x: 20,
+        y: 20,
+        w: 400,
+        h: 260
+    };
+
+    const pockets = [
+        { x: table.x, y: table.y, r: 16 },
+        { x: table.x + table.w / 2, y: table.y - 4, r: 15 },
+        { x: table.x + table.w, y: table.y, r: 16 },
+        { x: table.x, y: table.y + table.h, r: 16 },
+        { x: table.x + table.w / 2, y: table.y + table.h + 4, r: 15 },
+        { x: table.x + table.w, y: table.y + table.h, r: 16 }
+    ];
+
+    let balls = [];
+    let pottedCount = 0;
+    let strokesCount = 0;
+    let isMoving = false;
+
+    let isAiming = false;
+    let aimEnd = { x: 0, y: 0 };
+
+    function initGame() {
+        pottedCount = 0;
+        strokesCount = 0;
+        scoreEl.textContent = pottedCount;
+        strokesEl.textContent = strokesCount;
+        statusEl.textContent = translations[currentLang]["billiards-status"] || "Цілись і тягни кий для удару!";
+        statusEl.style.color = '#333';
+
+        balls = [
+            { x: 120, y: 150, vx: 0, vy: 0, r: 10, color: '#ffffff', isCue: true, active: true },
+            { x: 280, y: 150, vx: 0, vy: 0, r: 10, color: '#fbc02d', active: true },
+            { x: 297, y: 140, vx: 0, vy: 0, r: 10, color: '#d32f2f', active: true },
+            { x: 297, y: 160, vx: 0, vy: 0, r: 10, color: '#1976d2', active: true },
+            { x: 314, y: 130, vx: 0, vy: 0, r: 10, color: '#7b1fa2', active: true },
+            { x: 314, y: 150, vx: 0, vy: 0, r: 10, color: '#ff9800', active: true },
+            { x: 314, y: 170, vx: 0, vy: 0, r: 10, color: '#00bcd4', active: true }
+        ];
+
+        isMoving = false;
+        isAiming = false;
+        if (currentAnimationId) cancelAnimationFrame(currentAnimationId);
+        gameLoop();
+    }
+
+    restartBtn.addEventListener('click', initGame);
+
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        let clientX = e.clientX;
+        let clientY = e.clientY;
+        if (e.touches && e.touches.length > 0) {
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+        } else if (e.changedTouches && e.changedTouches.length > 0) {
+            clientX = e.changedTouches[0].clientX;
+            clientY = e.changedTouches[0].clientY;
+        }
+        
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+
+        return {
+            x: (clientX - rect.left) * scaleX,
+            y: (clientY - rect.top) * scaleY
+        };
+    }
+
+    canvas.addEventListener('mousedown', (e) => startDrag(getPos(e)));
+    canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        startDrag(getPos(e));
+    }, { passive: false });
+
+    window.addEventListener('mousemove', (e) => {
+        if (isAiming) dragMove(getPos(e));
+    });
+    canvas.addEventListener('touchmove', (e) => {
+        if (isAiming) {
+            e.preventDefault();
+            dragMove(getPos(e));
+        }
+    }, { passive: false });
+
+    window.addEventListener('mouseup', () => endDrag());
+    canvas.addEventListener('touchend', () => endDrag());
+
+    function startDrag(pos) {
+        if (pottedCount === 6) return; // Не даємо рухати кий після перемоги
+        const cueBall = balls[0];
+        if (!cueBall.active) return;
+
+        const dist = Math.hypot(pos.x - cueBall.x, pos.y - cueBall.y);
+        if (dist <= 50) {
+            isAiming = true;
+            aimEnd = pos;
+        }
+    }
+
+    function dragMove(pos) {
+        if (!isAiming) return;
+        aimEnd = pos;
+    }
+
+    function endDrag() {
+        if (!isAiming) return;
+        isAiming = false;
+
+        const cueBall = balls[0];
+        const dx = cueBall.x - aimEnd.x;
+        const dy = cueBall.y - aimEnd.y;
+        const power = Math.min(Math.hypot(dx, dy), 140);
+
+        if (power > 3) {
+            const angle = Math.atan2(dy, dx);
+            cueBall.vx = Math.cos(angle) * (power * 0.18);
+            cueBall.vy = Math.sin(angle) * (power * 0.18);
+            isMoving = true;
+
+            // ВІДТВОРЮЄМО ЗВУК УДАРУ КИЄМ
+            playBilliardsSound();
+
+            strokesCount++;
+            strokesEx();
+        }
+    }
+
+    function strokesEx() {
+        strokesEl.textContent = strokesCount;
+    }
+
+    function update() {
+        let movingAny = false;
+
+        balls.forEach(b => {
+            if (!b.active) return;
+
+            b.x += b.vx;
+            b.y += b.vy;
+
+            b.vx *= 0.98;
+            b.vy *= 0.98;
+
+            if (Math.abs(b.vx) < 0.05) b.vx = 0;
+            if (Math.abs(b.vy) < 0.05) b.vy = 0;
+
+            if (b.vx !== 0 || b.vy !== 0) movingAny = true;
+
+            // Борти
+            if (b.x - b.r < table.x) {
+                b.x = table.x + b.r;
+                b.vx *= -1;
+            }
+            if (b.x + b.r > table.x + table.w) {
+                b.x = table.x + table.w - b.r;
+                b.vx *= -1;
+            }
+            if (b.y - b.r < table.y) {
+                b.y = table.y + b.r;
+                b.vy *= -1;
+            }
+            if (b.y + b.r > table.y + table.h) {
+                b.y = table.y + table.h - b.r;
+                b.vy *= -1;
+            }
+
+            // Лузи
+            pockets.forEach(p => {
+                const dist = Math.hypot(b.x - p.x, b.y - p.y);
+                if (dist < p.r + 2) {
+                    if (b.isCue) {
+                        // Якщо вже перемога, ігноруємо потрапляння білої кулі в лузу
+                        if (pottedCount === 6) return;
+
+                        b.x = 120;
+                        b.y = 150;
+                        b.vx = 0;
+                        b.vy = 0;
+                        strokesCount += 2;
+                        strokesEx();
+                        statusEl.textContent = translations[currentLang]["billiards-penalty"] || "Біла куля в лузі! Штраф +2 очки.";
+                        statusEl.style.color = '#d32f2f';
+                    } else if (b.active) {
+                        b.active = false;
+                        b.vx = 0;
+                        b.vy = 0;
+                        pottedCount++;
+                        scoreEl.textContent = pottedCount;
+                        if (pottedCount === 6) {
+                            statusEl.textContent = (translations[currentLang]["billiards-win"] || "Перемога! Твій рахунок: ") + strokesCount + ". 🏆";
+                            statusEl.style.color = '#2e7d32';
+                        }
+                    }
+                }
+            });
+        });
+
+        // Зіткнення куль
+        for (let i = 0; i < balls.length; i++) {
+            for (let j = i + 1; j < balls.length; j++) {
+                let b1 = balls[i];
+                let b2 = balls[j];
+                if (!b1.active || !b2.active) continue;
+
+                let dx = b2.x - b1.x;
+                let dy = b2.y - b1.y;
+                let dist = Math.hypot(dx, dy);
+
+                if (dist < b1.r + b2.r) {
+                    let nx = dx / dist;
+                    let ny = dy / dist;
+                    let kx = b1.vx - b2.vx;
+                    let ky = b1.vy - b2.vy;
+                    let p = 2 * (nx * kx + ny * ky) / 2;
+
+                    b1.vx -= p * nx * 0.9;
+                    b1.vy -= p * ny * 0.9;
+                    b2.vx += p * nx * 0.9;
+                    b2.vy += p * ny * 0.9;
+
+                    let overlap = (b1.r + b2.r - dist) / 2;
+                    b1.x -= overlap * nx;
+                    b1.y -= overlap * ny;
+                    b2.x += overlap * nx;
+                    b2.y += overlap * ny;
+
+                    movingAny = true;
+                }
+            }
+        }
+
+        isMoving = movingAny;
+    }
+
+    function draw() {
+        ctx.fillStyle = '#3e2723';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#2e7d32';
+        ctx.fillRect(table.x, table.y, table.w, table.h);
+
+        ctx.strokeStyle = '#1b5e20';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(table.x, table.y, table.w, table.h);
+
+        pockets.forEach(p => {
+            ctx.fillStyle = '#111111';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#222';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        });
+
+        balls.forEach(b => {
+            if (!b.active) return;
+            ctx.save();
+            ctx.translate(b.x, b.y);
+
+            ctx.fillStyle = 'rgba(0,0,0,0.3)';
+            ctx.beginPath();
+            ctx.arc(2, 3, b.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = b.color;
+            ctx.beginPath();
+            ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(255,255,255,0.4)';
+            ctx.beginPath();
+            ctx.arc(-3, -3, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        });
+
+        if (isAiming && balls[0].active && pottedCount < 6) {
+            const cueBall = balls[0];
+            const dx = aimEnd.x - cueBall.x;
+            const dy = aimEnd.y - cueBall.y;
+            const angle = Math.atan2(dy, dx);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(cueBall.x, cueBall.y);
+            ctx.lineTo(cueBall.x - dx * 2, cueBall.y - dy * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.save();
+            ctx.translate(cueBall.x, cueBall.y);
+            ctx.rotate(angle);
+
+            const pullDist = Math.min(Math.hypot(dx, dy), 140);
+            ctx.fillStyle = '#8d6e63';
+            ctx.fillRect(15 + pullDist, -3, 130, 6);
+            ctx.fillStyle = '#d7ccc8';
+            ctx.fillRect(15 + pullDist, -3, 6, 6);
+
+            ctx.restore();
+        }
+    }
+
+    function gameLoop() {
+        if (!gameContainer.classList.contains('hidden') && document.getElementById('billiards-canvas')) {
+            update();
+            draw();
+            currentAnimationId = requestAnimationFrame(gameLoop);
+        }
+    }
+
+    initGame();
+}
+
+
+
+
+// --- ГРА ШАХИ ---
+function startChess() {
+    clearPreviousGame();
+    
+    const lang = (typeof currentLang !== 'undefined' && translations[currentLang]) ? currentLang : 'ua';
+    const t = translations[lang] || translations['ua'];
+
+    gameContainer.innerHTML = `
+        <!-- Верхня панель -->
+        <div style="background: #f8f9fa; padding: 10px 14px; border-radius: 12px; border: 2px solid #e2e8f0; margin-bottom: 10px; max-width: 400px; margin-left: auto; margin-right: auto; box-sizing: border-box;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div id="chess-status" style="font-size: 0.95rem; font-weight: bold; color: #2c3e50;">${t["chess-turn-white"]}</div>
+                <button id="chess-restart-btn" style="background: #e74c3c; color: white; border: none; padding: 5px 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.8rem;">${t["chess-restart"]}</button>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 6px; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-height: 24px;">
+                    <span style="font-weight: bold; color: #555; font-size: 0.75rem;">${t["chess-captured-white"]}</span>
+                    <div id="captured-by-black" style="display: flex; flex-wrap: wrap; gap: 1px; font-size: 1.1rem; line-height: 1;"></div>
+                    <span id="black-advantage" style="color: #27ae60; font-weight: bold; font-size: 0.8rem;"></span>
+                </div>
+                <div id="black-timer" style="font-family: monospace; font-size: 1rem; font-weight: bold; background: #ecf0f1; color: #2c3e50; border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 6px; flex-shrink: 0;">10:00</div>
+            </div>
+        </div>
+        
+        <!-- Шахова дошка -->
+        <div style="display: flex; justify-content: center; align-items: center; position: relative;">
+            <div id="chess-board-wrapper" style="position: relative; display: inline-block; border: 4px solid #2c3e50; border-radius: 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); background: #deb887;">
+                <div id="chess-board" style="display: grid; grid-template-columns: repeat(8, 50px); grid-template-rows: repeat(8, 50px); width: 400px; height: 400px;"></div>
+            </div>
+
+            <!-- Модальне вікно пішака -->
+            <div id="promotion-modal" style="display: none; position: absolute; background: rgba(0,0,0,0.75); width: 100%; height: 100%; justify-content: center; align-items: center; border-radius: 4px; z-index: 20;">
+                <div style="background: white; padding: 15px 20px; border-radius: 10px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                    <div style="font-weight: bold; margin-bottom: 10px; font-size: 0.95rem; color: #2c3e50;">${t["chess-promo-title"]}</div>
+                    <div id="promotion-choices" style="display: flex; gap: 12px; justify-content: center; font-size: 2.2rem; cursor: pointer;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Нижня панель -->
+        <div style="background: #f8f9fa; padding: 10px 14px; border-radius: 12px; border: 2px solid #e2e8f0; margin-top: 10px; max-width: 400px; margin-left: auto; margin-right: auto; box-sizing: border-box;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-height: 24px;">
+                    <span style="font-weight: bold; color: #555; font-size: 0.75rem;">${t["chess-captured-black"]}</span>
+                    <div id="captured-by-white" style="display: flex; flex-wrap: wrap; gap: 1px; font-size: 1.1rem; line-height: 1;"></div>
+                    <span id="white-advantage" style="color: #27ae60; font-weight: bold; font-size: 0.8rem;"></span>
+                </div>
+                <div id="white-timer" style="font-family: monospace; font-size: 1rem; font-weight: bold; background: #2c3e50; color: white; border: 1px solid #2c3e50; padding: 2px 8px; border-radius: 6px; flex-shrink: 0;">10:00</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 8px; color: #666; font-size: 0.8rem;">
+            ${t["chess-hint"]}
+        </div>
+    `;
+
+    const boardEl = document.getElementById('chess-board');
+    const statusEl = document.getElementById('chess-status');
+    const restartBtn = document.getElementById('chess-restart-btn');
+    const capWhiteEl = document.getElementById('captured-by-white');
+    const capBlackEl = document.getElementById('captured-by-black');
+    const advWhiteEl = document.getElementById('white-advantage');
+    const advBlackEl = document.getElementById('black-advantage');
+    const whiteTimerEl = document.getElementById('white-timer');
+    const blackTimerEl = document.getElementById('black-timer');
+    const promoModal = document.getElementById('promotion-modal');
+    const promoChoices = document.getElementById('promotion-choices');
+
+    const pieceSymbols = {
+        'P': '♙', 'R': '♖', 'N': '♘', 'B': '♗', 'Q': '♕', 'K': '♔',
+        'p': '♟', 'r': '♜', 'n': '♞', 'b': '♝', 'q': '♛', 'k': '♚'
+    };
+
+    const pieceValues = {
+        'q': 9, 'r': 5, 'b': 3, 'n': 3, 'p': 1, 'k': 0
+    };
+
+    let board = [];
+    let turn = 'w';
+    let selectedCell = null; 
+    let validMoves = []; 
+    let lastMove = null; 
+    let gameOver = false;
+    let capturedByWhite = []; 
+    let capturedByBlack = []; 
+
+    let whiteTime = 600;
+    let blackTime = 600;
+    let timerInterval = null;
+
+    function formatTime(seconds) {
+        let m = Math.floor(seconds / 60);
+        let s = seconds % 60;
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (gameOver) {
+                clearInterval(timerInterval);
+                return;
+            }
+
+            if (turn === 'w') {
+                whiteTime--;
+                whiteTimerEl.textContent = formatTime(whiteTime);
+                whiteTimerEl.style.background = '#2c3e50';
+                whiteTimerEl.style.color = 'white';
+                blackTimerEl.style.background = '#ecf0f1';
+                blackTimerEl.style.color = '#2c3e50';
+
+                if (whiteTime <= 0) {
+                    whiteTime = 0;
+                    gameOver = true;
+                    clearInterval(timerInterval);
+                    statusEl.innerHTML = t["chess-time-white"];
+                    statusEl.style.color = "#d32f2f";
+                }
+            } else {
+                blackTime--;
+                blackTimerEl.textContent = formatTime(blackTime);
+                blackTimerEl.style.background = '#2c3e50';
+                blackTimerEl.style.color = 'white';
+                whiteTimerEl.style.background = '#ecf0f1';
+                whiteTimerEl.style.color = '#2c3e50';
+
+                if (blackTime <= 0) {
+                    blackTime = 0;
+                    gameOver = true;
+                    clearInterval(timerInterval);
+                    statusEl.innerHTML = t["chess-time-black"];
+                    statusEl.style.color = "#d32f2f";
+                }
+            }
+        }, 1000);
+    }
+
+    function initGame() {
+        if (timerInterval) clearInterval(timerInterval);
+        board = [
+            ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'],
+            ['p', 'p', 'p', 'p', 'p', 'p', 'p', 'p'],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['P', 'P', 'P', 'P', 'P', 'P', 'P', 'P'],
+            ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R']
+        ];
+        turn = 'w';
+        selectedCell = null;
+        validMoves = [];
+        lastMove = null;
+        gameOver = false;
+        capturedByWhite = [];
+        capturedByBlack = [];
+        whiteTime = 600;
+        blackTime = 600;
+        whiteTimerEl.textContent = "10:00";
+        blackTimerEl.textContent = "10:00";
+        whiteTimerEl.style.background = '#2c3e50';
+        whiteTimerEl.style.color = 'white';
+        blackTimerEl.style.background = '#ecf0f1';
+        blackTimerEl.style.color = '#2c3e50';
+        promoModal.style.display = 'none';
+
+        updateStatus();
+        renderCaptured();
+        renderBoard();
+        startTimer();
+    }
+
+    restartBtn.addEventListener('click', initGame);
+
+    function updateStatus(extraText = "") {
+        if (gameOver) return;
+        if (turn === 'w') {
+            statusEl.innerHTML = t["chess-turn-white"] + " " + extraText;
+            statusEl.style.color = "#2c3e50";
+        } else {
+            statusEl.innerHTML = t["chess-turn-black"] + " " + extraText;
+            statusEl.style.color = "#7f8c8d";
+        }
+    }
+
+    function renderCaptured() {
+        const sortByValue = (a, b) => pieceValues[b.toLowerCase()] - pieceValues[a.toLowerCase()];
+        capturedByWhite.sort(sortByValue);
+        capturedByBlack.sort(sortByValue);
+
+        capWhiteEl.innerHTML = capturedByWhite.map(p => 
+            `<span style="color: #111; text-shadow: 0 1px 1px rgba(0,0,0,0.2);" title="Збита фігура">${pieceSymbols[p]}</span>`
+        ).join('');
+
+        capBlackEl.innerHTML = capturedByBlack.map(p => 
+            `<span style="color: #fff; text-shadow: 0 0 2px #000, 0 1px 2px #000;" title="Збита фігура">${pieceSymbols[p]}</span>`
+        ).join('');
+
+        let whiteScore = capturedByWhite.reduce((sum, p) => sum + pieceValues[p.toLowerCase()], 0);
+        let blackScore = capturedByBlack.reduce((sum, p) => sum + pieceValues[p.toLowerCase()], 0);
+
+        if (whiteScore > blackScore) {
+            advWhiteEl.textContent = `+${whiteScore - blackScore}`;
+            advBlackEl.textContent = '';
+        } else if (blackScore > whiteScore) {
+            advBlackEl.textContent = `+${blackScore - whiteScore}`;
+            advWhiteEl.textContent = '';
+        } else {
+            advWhiteEl.textContent = '';
+            advBlackEl.textContent = '';
+        }
+    }
+
+    function getPseudoMoves(r, c, currentBoard) {
+        let piece = currentBoard[r][c];
+        if (!piece) return [];
+        let moves = [];
+        let isWhite = piece === piece.toUpperCase();
+        let type = piece.toLowerCase();
+
+        if (type === 'p') {
+            let dir = isWhite ? -1 : 1;
+            let startRow = isWhite ? 6 : 1;
+            let nr = r + dir;
+            if (nr >= 0 && nr < 8 && currentBoard[nr][c] === '') {
+                moves.push({r: nr, c: c});
+                let nnr = r + dir * 2;
+                if (r === startRow && currentBoard[nnr][c] === '') {
+                    moves.push({r: nnr, c: c});
+                }
+            }
+            for (let dc of [-1, 1]) {
+                let nc = c + dc;
+                let nr = r + dir;
+                if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                    let target = currentBoard[nr][nc];
+                    if (target !== '' && (target === target.toUpperCase()) !== isWhite) {
+                        moves.push({r: nr, c: nc});
+                    }
+                }
+            }
+        }
+
+        if (type === 'n') {
+            let knightMoves = [
+                [-2, -1], [-2, 1], [-1, -2], [-1, 2],
+                [1, -2], [1, 2], [2, -1], [2, 1]
+            ];
+            knightMoves.forEach(m => {
+                let nr = r + m[0], nc = c + m[1];
+                if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                    let target = currentBoard[nr][nc];
+                    if (target === '' || (target === target.toUpperCase()) !== isWhite) {
+                        moves.push({r: nr, c: nc});
+                    }
+                }
+            });
+        }
+
+        if (type === 'k') {
+            let kingMoves = [
+                [-1, -1], [-1, 0], [-1, 1],
+                [0, -1], [0, 1],
+                [1, -1], [1, 0], [1, 1]
+            ];
+            kingMoves.forEach(m => {
+                let nr = r + m[0], nc = c + m[1];
+                if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                    let target = currentBoard[nr][nc];
+                    if (target === '' || (target === target.toUpperCase()) !== isWhite) {
+                        moves.push({r: nr, c: nc});
+                    }
+                }
+            });
+        }
+
+        if (type === 'r' || type === 'q') {
+            let dirs = [[-1,0], [1,0], [0,-1], [0,1]];
+            dirs.forEach(d => {
+                let nr = r + d[0], nc = c + d[1];
+                while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                    let target = currentBoard[nr][nc];
+                    if (target === '') {
+                        moves.push({r: nr, c: nc});
+                    } else {
+                        if ((target === target.toUpperCase()) !== isWhite) {
+                            moves.push({r: nr, c: nc});
+                        }
+                        break;
+                    }
+                    nr += d[0];
+                    nc += d[1];
+                }
+            });
+        }
+
+        if (type === 'b' || type === 'q') {
+            let dirs = [[-1,-1], [-1,1], [1,-1], [1,1]];
+            dirs.forEach(d => {
+                let nr = r + d[0], nc = c + d[1];
+                while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                    let target = currentBoard[nr][nc];
+                    if (target === '') {
+                        moves.push({r: nr, c: nc});
+                    } else {
+                        if ((target === target.toUpperCase()) !== isWhite) {
+                            moves.push({r: nr, c: nc});
+                        }
+                        break;
+                    }
+                    nr += d[0];
+                    nc += d[1];
+                }
+            });
+        }
+
+        return moves;
+    }
+
+    function isSquareAttacked(r, c, byColor, currentBoard) {
+        for (let row = 0; row < 8; row++) {
+            for (let col = 0; col < 8; col++) {
+                let p = currentBoard[row][col];
+                if (p !== '') {
+                    let pIsWhite = p === p.toUpperCase();
+                    let pColor = pIsWhite ? 'w' : 'b';
+                    if (pColor === byColor) {
+                        let pseudo = getPseudoMoves(row, col, currentBoard);
+                        if (pseudo.some(m => m.r === r && m.c === c)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    function findKing(color, currentBoard) {
+        let kingChar = color === 'w' ? 'K' : 'k';
+        for (let r = 0; r < 8; r++) {
+            for (let c = 0; c < 8; c++) {
+                if (currentBoard[r][c] === kingChar) {
+                    return {r, c};
+                }
+            }
+        }
+        return null;
+    }
+
+    function isKingInCheck(color, currentBoard) {
+        let kingPos = findKing(color, currentBoard);
+        if (!kingPos) return false;
+        let enemyColor = color === 'w' ? 'b' : 'w';
+        return isSquareAttacked(kingPos.r, kingPos.c, enemyColor, currentBoard);
+    }
+
+    function getLegalMoves(r, c) {
+        let piece = board[r][c];
+        if (!piece) return [];
+        let isWhite = piece === piece.toUpperCase();
+        let color = isWhite ? 'w' : 'b';
+        if (color !== turn) return [];
+
+        let pseudoMoves = getPseudoMoves(r, c, board);
+        let legal = [];
+
+        pseudoMoves.forEach(m => {
+            let tempBoard = board.map(row => [...row]);
+            tempBoard[m.r][m.c] = tempBoard[r][c];
+            tempBoard[r][c] = '';
+
+            if (!isKingInCheck(color, tempBoard)) {
+                legal.push(m);
+            }
+        });
+
+        return legal;
+    }
+
+    function hasAnyLegalMoves(color) {
+        for (let r = 0; r < 8; r++) {
+            for (let c = 0; c < 8; c++) {
+                let p = board[r][c];
+                if (p !== '') {
+                    let pIsWhite = p === p.toUpperCase();
+                    let pColor = pIsWhite ? 'w' : 'b';
+                    if (pColor === color) {
+                        let pseudo = getPseudoMoves(r, c, board);
+                        for (let m of pseudo) {
+                            let tempBoard = board.map(row => [...row]);
+                            tempBoard[m.r][m.c] = tempBoard[r][c];
+                            tempBoard[r][c] = '';
+                            if (!isKingInCheck(color, tempBoard)) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    function renderBoard() {
+        boardEl.innerHTML = '';
+        const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+        const ranks = ['8', '7', '6', '5', '4', '3', '2', '1'];
+
+        for (let r = 0; r < 8; r++) {
+            for (let c = 0; c < 8; c++) {
+                const cell = document.createElement('div');
+                let isLight = (r + c) % 2 === 0;
+                let bg = isLight ? '#f0d9b5' : '#b58863';
+
+                if (lastMove && ((lastMove.from.r === r && lastMove.from.c === c) || (lastMove.to.r === r && lastMove.to.c === c))) {
+                    bg = isLight ? '#f5f682' : '#bbc03b';
+                }
+
+                if (selectedCell && selectedCell.r === r && selectedCell.c === c) {
+                    bg = '#a9dfbf';
+                }
+
+                let piece = board[r][c];
+                if (!gameOver && piece !== '' && piece.toLowerCase() === 'k') {
+                    let pColor = piece === piece.toUpperCase() ? 'w' : 'b';
+                    if (pColor === turn && isKingInCheck(pColor, board)) {
+                        bg = '#ff6b6b';
+                    }
+                }
+
+                cell.style.cssText = `
+                    background-color: ${bg};
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    font-size: 2.2rem;
+                    cursor: pointer;
+                    position: relative;
+                    user-select: none;
+                `;
+
+                let isValid = validMoves.some(m => m.r === r && m.c === c);
+                if (isValid) {
+                    const dot = document.createElement('div');
+                    dot.style.cssText = `
+                        position: absolute;
+                        width: 16px;
+                        height: 16px;
+                        background-color: rgba(46, 204, 113, 0.7);
+                        border-radius: 50%;
+                    `;
+                    cell.appendChild(dot);
+                }
+
+                if (piece) {
+                    const span = document.createElement('span');
+                    span.textContent = pieceSymbols[piece] || piece;
+                    span.style.color = piece === piece.toUpperCase() ? '#fff' : '#111';
+                    span.style.textShadow = piece === piece.toUpperCase() ? '0 1px 2px rgba(0,0,0,0.6)' : '0 1px 2px rgba(255,255,255,0.3)';
+                    cell.appendChild(span);
+                }
+
+                if (c === 0) {
+                    const rankLabel = document.createElement('span');
+                    rankLabel.textContent = ranks[r];
+                    rankLabel.style.cssText = 'position: absolute; top: 2px; left: 3px; font-size: 0.65rem; color: rgba(0,0,0,0.4); font-weight: bold; pointer-events: none;';
+                    cell.appendChild(rankLabel);
+                }
+                if (r === 7) {
+                    const fileLabel = document.createElement('span');
+                    fileLabel.textContent = files[c];
+                    fileLabel.style.cssText = 'position: absolute; bottom: 2px; right: 4px; font-size: 0.65rem; color: rgba(0,0,0,0.4); font-weight: bold; pointer-events: none;';
+                    cell.appendChild(fileLabel);
+                }
+
+                cell.addEventListener('click', () => handleCellClick(r, c));
+                boardEl.appendChild(cell);
+            }
+        }
+    }
+
+    function handleCellClick(r, c) {
+        if (gameOver) return;
+
+        let clickedPiece = board[r][c];
+        let isWhitePiece = clickedPiece !== '' && clickedPiece === clickedPiece.toUpperCase();
+
+        let moveIndex = validMoves.findIndex(m => m.r === r && m.c === c);
+        if (selectedCell && moveIndex !== -1) {
+            let fromR = selectedCell.r;
+            let fromC = selectedCell.c;
+            let movingPiece = board[fromR][fromC];
+            let targetPiece = board[r][c];
+
+            if (targetPiece !== '') {
+                if (turn === 'w') {
+                    capturedByWhite.push(targetPiece);
+                } else {
+                    capturedByBlack.push(targetPiece);
+                }
+                renderCaptured();
+            }
+            
+            board[r][c] = movingPiece;
+            board[fromR][fromC] = '';
+
+            lastMove = { from: {r: fromR, c: fromC}, to: {r, c} };
+            selectedCell = null;
+            validMoves = [];
+
+            // Відтворюємо звук переміщення фігури
+            playChessMoveSound();
+
+            let isWhitePawnPromo = (movingPiece === 'P' && r === 0);
+            let isBlackPawnPromo = (movingPiece === 'p' && r === 7);
+
+            if (isWhitePawnPromo || isBlackPawnPromo) {
+                let isWhitePromo = isWhitePawnPromo;
+                let promoPieces = isWhitePromo ? ['Q', 'R', 'B', 'N'] : ['q', 'r', 'b', 'n'];
+                
+                promoChoices.innerHTML = promoPieces.map(p => 
+                    `<span data-piece="${p}" style="padding: 5px 12px; border: 2px solid #ccc; border-radius: 8px; background: #f8f9fa;">${pieceSymbols[p]}</span>`
+                ).join('');
+
+                promoModal.style.display = 'flex';
+
+                const choices = promoChoices.querySelectorAll('span');
+                choices.forEach(span => {
+                    span.onclick = (e) => {
+                        let chosen = e.currentTarget.getAttribute('data-piece');
+                        board[r][c] = chosen;
+                        promoModal.style.display = 'none';
+                        finishTurnAfterMove();
+                    };
+                });
+                return;
+            }
+
+            finishTurnAfterMove();
+            return;
+        }
+
+        if (clickedPiece !== '' && ((turn === 'w' && isWhitePiece) || (turn === 'b' && !isWhitePiece))) {
+            selectedCell = {r, c};
+            validMoves = getLegalMoves(r, c);
+            renderBoard();
+            return;
+        }
+
+        selectedCell = null;
+        validMoves = [];
+        renderBoard();
+    }
+
+    function finishTurnAfterMove() {
+        turn = turn === 'w' ? 'b' : 'w';
+        
+        let nextColor = turn;
+        let inCheck = isKingInCheck(nextColor, board);
+        let hasMoves = hasAnyLegalMoves(nextColor);
+
+        if (inCheck && !hasMoves) {
+            gameOver = true;
+            if (timerInterval) clearInterval(timerInterval);
+            let winnerText = nextColor === 'w' ? t["chess-mate-black"] : t["chess-mate-white"];
+            statusEl.innerHTML = winnerText;
+            statusEl.style.color = "#d32f2f";
+        } else if (!hasMoves) {
+            gameOver = true;
+            if (timerInterval) clearInterval(timerInterval);
+            statusEl.innerHTML = t["chess-stalemate"];
+            statusEl.style.color = "#333";
+        } else if (inCheck) {
+            updateStatus(t["chess-check"]);
+        } else {
+            updateStatus();
+        }
+
+        renderBoard();
     }
 
     initGame();
