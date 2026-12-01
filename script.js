@@ -1442,12 +1442,7 @@ function startRacing() {
         player.targetX = minX + percent * (maxX - minX);
     }
 
-    // Прив'язка подій для плавного керування на ПК та телефонах
     slider.addEventListener('input', updateTargetFromSlider);
-    slider.addEventListener('touchmove', (e) => {
-        e.preventDefault(); // Запобігає скролу сторінки під час руху пальця по повзунку
-        updateTargetFromSlider();
-    }, { passive: false });
 
     function tryUseHorn() {
         const tr = translations[currentLang];
