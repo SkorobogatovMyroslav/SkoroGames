@@ -481,8 +481,37 @@ settingsBtn.addEventListener('click', () => {
     settingsModal.classList.remove('hidden');
 });
 
+// Універсальна функція для плавного закриття будь-якого модального вікна
+function closeModalSmoothly(modalElement, onComplete) {
+    if (!modalElement || modalElement.classList.contains('hidden')) return;
+    
+    modalElement.classList.add('closing');
+    setTimeout(() => {
+        modalElement.classList.remove('closing');
+        modalElement.classList.add('hidden');
+        if (onComplete) onComplete();
+    }, 240); // Час трохи менший за 0.25s в CSS, щоб уникнути блимання
+}
+
+// Плавне закриття вікна налаштувань
 closeSettings.addEventListener('click', () => {
-    settingsModal.classList.add('hidden');
+    closeModalSmoothly(settingsModal);
+});
+
+// Плавне закриття вікна з іграми
+closeMode.addEventListener('click', () => {
+    if (currentRoomCode) {
+        localStorage.removeItem('skoro_room_' + currentRoomCode);
+    }
+    clearPreviousGame();
+    removeLine();
+    isGameActive = false;
+    currentRoomCode = null;
+    myOnlineRole = null;
+
+    closeModalSmoothly(modeModal, () => {
+        if (restartInfo) restartInfo.classList.add('hidden');
+    });
 });
 
 gameCards.forEach(card => {
@@ -571,18 +600,6 @@ gameCards.forEach(card => {
     });
 });
 
-closeMode.addEventListener('click', () => {
-    if (currentRoomCode) {
-        localStorage.removeItem('skoro_room_' + currentRoomCode);
-    }
-    clearPreviousGame();
-    removeLine();
-    modeModal.classList.add('hidden');
-    isGameActive = false;
-    currentRoomCode = null;
-    myOnlineRole = null;
-    if (restartInfo) restartInfo.classList.add('hidden');
-});
 
 roomToggleBtn.addEventListener('click', () => {
     roomOptions.classList.toggle('hidden');
@@ -1484,23 +1501,22 @@ function startRacing() {
     const t = translations[currentLang];
 
     gameContainer.innerHTML = `
-        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 10px; background: #f8f9fa; padding: 10px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold;">
-            <div style="background: white; padding: 6px 16px; border-radius: 8px; border: 1px solid #ddd; font-size: 1.1rem; color: #1976d2;">
+        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 6px; background: #f8f9fa; padding: 6px 10px; border-radius: 10px; border: 2px solid #e2e8f0; font-weight: bold;">
+            <div style="background: white; padding: 4px 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; color: #1976d2;">
                 <span data-i18n="racing-score">${t["racing-score"]}</span> <span id="racing-score">0</span>
             </div>
-            <div id="racing-status" style="font-size: 0.95rem; color: #333;" data-i18n="racing-status">${t["racing-status"]}</div>
-            <button id="racing-restart-btn" style="background: #ff5722; color: white; border: none; padding: 6px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.9rem;" data-i18n="snake-restart-btn">${t["snake-restart-btn"]}</button>
+            <div id="racing-status" style="font-size: 0.9rem; color: #333;" data-i18n="racing-status">${t["racing-status"]}</div>
+            <button id="racing-restart-btn" style="background: #ff5722; color: white; border: none; padding: 5px 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem;" data-i18n="snake-restart-btn">${t["snake-restart-btn"]}</button>
         </div>
 
         <div style="display: flex; justify-content: center;">
-            <canvas id="racing-canvas" width="420" height="440" style="border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); display: block; max-width: 100%; background: #8ba858;"></canvas>
+            <canvas id="racing-canvas" width="400" height="380" style="border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); display: block; max-width: 100%; background: #8ba858;"></canvas>
         </div>
 
-        <!-- Повзунок керування знизу -->
-        <div style="max-width: 420px; margin: 14px auto 4px auto; padding: 0 10px;">
-            <input type="range" id="car-slider" min="0" max="100" value="50" style="width: 100%; height: 28px; cursor: grab; accent-color: #2196f3; touch-action: none;">
+        <div style="max-width: 400px; margin: 8px auto 2px auto; padding: 0 5px;">
+            <input type="range" id="car-slider" min="0" max="100" value="50" style="width: 100%; height: 24px; cursor: grab; accent-color: #2196f3; touch-action: none;">
         </div>
-        <div style="text-align: center; color: #666; font-size: 0.85rem;" data-i18n="racing-controls">
+        <div style="text-align: center; color: #666; font-size: 0.8rem;" data-i18n="racing-controls">
             ${t["racing-controls"]}
         </div>
     `;
@@ -3169,7 +3185,7 @@ function startChess() {
             </div>
         </div>
         
-        <!-- Шахова дошка -->
+        <!-- Шахова дошка у повному класичному розмірі -->
         <div style="display: flex; justify-content: center; align-items: center; position: relative;">
             <div id="chess-board-wrapper" style="position: relative; display: inline-block; border: 4px solid #2c3e50; border-radius: 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); background: #deb887;">
                 <div id="chess-board" style="display: grid; grid-template-columns: repeat(8, 50px); grid-template-rows: repeat(8, 50px); width: 400px; height: 400px;"></div>
@@ -3657,7 +3673,6 @@ function startChess() {
             selectedCell = null;
             validMoves = [];
 
-            // Відтворюємо звук переміщення фігури
             playChessMoveSound();
 
             let isWhitePawnPromo = (movingPiece === 'P' && r === 0);
@@ -3730,3 +3745,98 @@ function startChess() {
 
     initGame();
 }
+
+
+// --- КАСТОМНІ ПЛАВНІ СПАДНІ СПИСКИ ---
+function initCustomSelects() {
+    document.querySelectorAll('select').forEach(select => {
+        if (select.dataset.customized) return;
+        select.dataset.customized = 'true';
+
+        // Ховаємо стандартний тег, але залишаємо його активним для логіки JS
+        select.style.display = 'none';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'custom-select-wrapper';
+
+        const trigger = document.createElement('div');
+        trigger.className = 'custom-select-trigger';
+
+        const triggerText = document.createElement('span');
+        triggerText.textContent = select.options[select.selectedIndex]?.textContent || '';
+
+        const arrow = document.createElement('div');
+        arrow.className = 'custom-arrow';
+
+        trigger.appendChild(triggerText);
+        trigger.appendChild(arrow);
+
+        const optionsList = document.createElement('div');
+        optionsList.className = 'custom-options';
+
+        function buildOptions() {
+            optionsList.innerHTML = '';
+            Array.from(select.options).forEach((option, index) => {
+                const item = document.createElement('div');
+                item.className = 'custom-option';
+                if (index === select.selectedIndex) {
+                    item.classList.add('selected');
+                    triggerText.textContent = option.textContent;
+                }
+                item.textContent = option.textContent;
+
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    select.selectedIndex = index;
+                    triggerText.textContent = option.textContent;
+
+                    optionsList.querySelectorAll('.custom-option').forEach(el => el.classList.remove('selected'));
+                    item.classList.add('selected');
+
+                    wrapper.classList.remove('open');
+                    // Викликаємо стандартну подію change, щоб спрацювала фільтрація ігор або зміна мови
+                    select.dispatchEvent(new Event('change'));
+                });
+
+                optionsList.appendChild(item);
+            });
+        }
+
+        buildOptions();
+        select._rebuildCustomOptions = buildOptions;
+
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            // Закриваємо інші відкриті списки перед відкриттям поточного
+            document.querySelectorAll('.custom-select-wrapper.open').forEach(openEl => {
+                if (openEl !== wrapper) openEl.classList.remove('open');
+            });
+            wrapper.classList.toggle('open');
+        });
+
+        wrapper.appendChild(trigger);
+        wrapper.appendChild(optionsList);
+        select.parentNode.insertBefore(wrapper, select.nextSibling);
+    });
+}
+
+// Закриття спадних списків при кліку поза ними
+document.addEventListener('click', () => {
+    document.querySelectorAll('.custom-select-wrapper.open').forEach(el => {
+        el.classList.remove('open');
+    });
+});
+
+// Оновлюємо тексти всередині кастомних списків при перемиканні мови (uk / en)
+const originalChangeLanguage = changeLanguage;
+changeLanguage = function(lang) {
+    originalChangeLanguage(lang);
+    document.querySelectorAll('select').forEach(select => {
+        if (select._rebuildCustomOptions) {
+            select._rebuildCustomOptions();
+        }
+    });
+};
+
+// Запускаємо після завантаження сторінки
+window.addEventListener('DOMContentLoaded', initCustomSelects);
