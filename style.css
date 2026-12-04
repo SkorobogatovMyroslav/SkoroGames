@@ -1,121 +1,150 @@
+/* Загальні стилі та сучасний шрифт */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f7f6;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
     margin: 0;
-    padding: 20px;
-    color: #333;
+    padding: 25px;
+    color: #2d3748;
+    min-height: 100vh;
 }
 
+/* Шапка сайту з ефектом скла */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: white;
-    padding: 15px 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 18px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
 header h1 {
     margin: 0;
-    color: #ff5722;
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff5722, #ff8a65);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 #settings-btn {
-    background: #e0e0e0;
+    background: #edf2f7;
     border: none;
-    padding: 10px 15px;
-    border-radius: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
     cursor: pointer;
-    font-weight: bold;
+    font-weight: 600;
+    color: #4a5568;
+    transition: all 0.2s ease;
 }
 
 #settings-btn:hover {
-    background: #d5d5d5;
+    background: #e2e8f0;
+    transform: translateY(-2px);
 }
 
+/* Контейнер категорії */
 .category-select-container {
     margin-bottom: 25px;
-    font-size: 18px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #4a5568;
 }
 
 #category-select {
-    padding: 8px 12px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e0;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
     background: white;
     cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    transition: border-color 0.2s;
+}
+
+#category-select:focus {
+    outline: none;
+    border-color: #ff5722;
 }
 
 /* Сітка для ігор */
 .games-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 22px;
 }
 
 /* Картка гри */
 .game-card {
     background: white;
-    border-radius: 12px;
-    padding: 20px;
+    border-radius: 16px;
+    padding: 25px 20px;
     text-align: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
     cursor: pointer;
     position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 .game-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(255, 87, 34, 0.12);
+    border-color: rgba(255, 87, 34, 0.3);
 }
 
-/* Значок гравців (1 або 2) */
+/* Бейдж гравців */
 .badge {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    background: #ff5722;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, #ff5722, #f4511e);
     color: white;
-    padding: 4px 8px;
-    font-size: 12px;
-    border-radius: 6px;
-    font-weight: bold;
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 20px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(255, 87, 34, 0.3);
 }
 
-/* Іконка / картинка гри */
+/* Іконка гри */
 .game-icon {
-    font-size: 50px;
-    margin: 15px 0;
+    font-size: 54px;
+    margin: 18px 0;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
 }
 
 .game-card p {
     margin: 10px 0 0 0;
-    font-size: 18px;
-    font-weight: bold;
+    font-size: 17px;
+    font-weight: 600;
+    color: #2d3748;
 }
 
-
-/* Вирівнювання заголовка по центру */
 .header-spacer {
-    width: 140px;
+    width: 120px;
 }
 
-/* Вспливаючі вікна (Модалки) */
+/* Модальні вікна */
 .modal {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(5px);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 1000;
+    animation: fadeIn 0.2s ease;
 }
 
 .hidden {
@@ -124,26 +153,38 @@ header h1 {
 
 .modal-content {
     background: white;
-    padding: 30px;
-    border-radius: 15px;
+    padding: 35px 30px;
+    border-radius: 20px;
     width: 90%;
-    max-width: 400px;
+    max-width: 420px;
     position: relative;
     text-align: center;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    animation: scaleUp 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
 }
 
 .close-btn {
     position: absolute;
-    top: 15px;
+    top: 16px;
     right: 20px;
     font-size: 24px;
     cursor: pointer;
-    color: #888;
+    color: #a0aec0;
+    transition: color 0.2s;
 }
 
 .close-btn:hover {
-    color: #000;
+    color: #2d3748;
 }
 
 .setting-row {
@@ -151,7 +192,9 @@ header h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #4a5568;
 }
 
 .mode-buttons {
@@ -162,31 +205,34 @@ header h1 {
 }
 
 .primary-btn, .secondary-btn {
-    padding: 12px;
+    padding: 13px;
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
-    transition: 0.2s;
+    transition: all 0.2s ease;
+    font-family: 'Poppins', sans-serif;
 }
 
 .primary-btn {
-    background: #ff5722;
+    background: linear-gradient(135deg, #ff5722, #f4511e);
     color: white;
+    box-shadow: 0 4px 12px rgba(255, 87, 34, 0.3);
 }
 
 .primary-btn:hover {
-    background: #e64a19;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 87, 34, 0.4);
 }
 
 .secondary-btn {
-    background: #eceff1;
-    color: #333;
+    background: #edf2f7;
+    color: #4a5568;
 }
 
 .secondary-btn:hover {
-    background: #cfd8dc;
+    background: #e2e8f0;
 }
 
 #room-options {
@@ -204,22 +250,27 @@ header h1 {
 
 .join-box input {
     flex: 1;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 15px;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.join-box input:focus {
+    outline: none;
+    border-color: #ff5722;
 }
 
 #room-code-display {
-    background: #fff3e0;
-    padding: 10px;
-    border-radius: 8px;
-    color: #e65100;
+    background: #fffaf0;
+    border: 1px solid #feebc8;
+    padding: 12px;
+    border-radius: 10px;
+    color: #dd6b20;
 }
 
-
-
-/* Стилі табло рахунку */
+/* Табло рахунку */
 .score-board {
     display: flex;
     justify-content: space-between;
@@ -227,10 +278,10 @@ header h1 {
 }
 
 .score-box {
-    background: #f9f9f9;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 8px 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 15px;
     width: 42%;
     text-align: center;
 }
@@ -238,22 +289,23 @@ header h1 {
 .score-label {
     display: block;
     font-size: 12px;
-    color: #666;
+    color: #718096;
     margin-bottom: 3px;
+    font-weight: 500;
 }
 
 #score-o, #score-x {
-    font-size: 18px;
-    font-weight: bold;
-    color: #333;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2d3748;
 }
 
-/* Стилі для ігрового поля хрестиків-нуликів */
+/* Ігрове поле хрестиків-нуликів */
 .tic-tac-toe-board {
     display: grid;
     grid-template-columns: repeat(3, 80px);
     grid-template-rows: repeat(3, 80px);
-    gap: 8px;
+    gap: 10px;
     justify-content: center;
     margin: 20px 0;
 }
@@ -262,69 +314,295 @@ header h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 3rem;
+    font-size: 2.8rem;
     font-weight: bold;
     cursor: pointer;
-    background-color: #f0f3f6;
-    border-radius: 12px;
+    background-color: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
     user-select: none;
-    transition: background-color 0.2s;
+    transition: all 0.2s ease;
 }
 
 .cell:hover {
-    background: #cfd8dc;
+    background: #edf2f7;
+    border-color: #cbd5e0;
 }
 
 #game-status {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
     color: #ff5722;
 }
 
 #restart-game-btn {
     pointer-events: auto !important;
     cursor: pointer !important;
-    background: #ff5722;
+    background: linear-gradient(135deg, #ff5722, #f4511e);
     color: white;
     border: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 16px;
-    transition: background 0.2s;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 4px 12px rgba(255, 87, 34, 0.3);
+    transition: all 0.2s ease;
 }
 
 #restart-game-btn:hover {
-    background: #e64a19;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 87, 34, 0.4);
 }
 
 #pong-canvas {
     background-color: #111;
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     display: block;
     margin: 0 auto;
     max-width: 100%;
     height: auto;
 }
 
-/* За замовчуванням (на комп'ютерах) мобільні кнопки приховані */
+/* Мобільні кнопки */
 .mobile-controls {
     display: none !important;
 }
 
-/* Показуємо кнопки ТІЛЬКИ на телефонах (коли ширина екрана менша за 768 пікселів) */
 @media (max-width: 768px) {
     .mobile-controls {
-        display: flex !important; /* або block, залежно від твого верстування */
+        display: flex !important;
+    }
+    body {
+        padding: 15px;
+    }
+    header {
+        padding: 12px 18px;
     }
 }
 
-/* Повністю вимикає жести масштабування та прокручування для мобільних кнопок та канвасу */
 button, canvas {
     touch-action: manipulation;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
+}
+
+/* Анімація плавного закриття модальних вікон */
+.modal.closing {
+    animation: fadeOut 0.25s ease forwards;
+}
+
+.modal.closing .modal-content {
+    animation: scaleDown 0.25s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes scaleDown {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(0.92); opacity: 0; }
+}
+
+/* Кастомні стильні та плавні спадні списки */
+.custom-select-wrapper {
+    position: relative;
+    display: inline-block;
+    user-select: none;
+    min-width: 210px;
+    text-align: left;
+}
+
+.custom-select-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #2d3748;
+    background: #ffffff;
+    border: 1px solid #cbd5e0;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    transition: all 0.25s ease;
+    gap: 12px;
+}
+
+.custom-select-trigger:hover {
+    border-color: #ff5722;
+    box-shadow: 0 4px 12px rgba(255, 87, 34, 0.1);
+}
+
+.custom-select-wrapper.open .custom-select-trigger {
+    border-color: #ff5722;
+    box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.15);
+}
+
+/* Стрілочка, яка плавно обертається */
+.custom-arrow {
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid #718096;
+    border-bottom: 2px solid #718096;
+    transform: rotate(45deg);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
+    margin-top: -3px;
+}
+
+.custom-select-wrapper.open .custom-arrow {
+    transform: rotate(225deg);
+    margin-top: 4px;
+    border-color: #ff5722;
+}
+
+/* Випадаюче меню з плавним розгортанням */
+.custom-options {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+    overflow: hidden;
+    
+    /* Плавна анімація появи та зникнення */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
+    transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.custom-select-wrapper.open .custom-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.custom-option {
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a5568;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
+}
+
+.custom-option:hover {
+    background-color: #fff5f2;
+    color: #ff5722;
+    padding-left: 20px;
+}
+
+.custom-option.selected {
+    background-color: #ff5722;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.custom-option.selected:hover {
+    background-color: #f4511e;
+    color: #ffffff;
+}
+
+/* Налаштування ширини для вибору мови в модалці */
+.setting-row .custom-select-wrapper {
+    min-width: 165px;
+}
+
+/* --- АДАПТИВНІСТЬ ДЛЯ МОБІЛЬНИХ ПРИСТРОЇВ --- */
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 12px 16px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    #settings-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .category-select-container {
+        font-size: 14px;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    /* Сітка ігор: по 2 картки в рядок на телефонах для компактності */
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .game-card {
+        padding: 15px 10px;
+        border-radius: 12px;
+    }
+
+    .game-icon {
+        font-size: 40px;
+        margin: 10px 0;
+    }
+
+    .game-card p {
+        font-size: 15px;
+    }
+
+    /* Модальні вікна на весь екран або зручний поп-ап */
+    .modal-content {
+        width: 95%;
+        max-height: 92vh;
+        padding: 20px 15px;
+        border-radius: 16px;
+    }
+
+    /* Адаптація ігрових полів під маленькі екрани */
+    .tic-tac-toe-board {
+        grid-template-columns: repeat(3, 70px);
+        grid-template-rows: repeat(3, 70px);
+        gap: 6px;
+    }
+
+    .cell {
+        font-size: 2.4rem;
+        border-radius: 10px;
+    }
+
+    /* Зменшуємо канваси ігор, щоб вони не виходили за межі екрана телефона */
+    #pong-canvas, 
+    #snake-canvas, 
+    #racing-canvas, 
+    #dino-canvas, 
+    #flappy-canvas, 
+    #billiards-canvas {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .games-grid {
+        grid-template-columns: 1fr; /* На зовсім маленьких екранах — по 1 картці в рядок */
+    }
 }
