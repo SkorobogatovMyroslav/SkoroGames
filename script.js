@@ -30,6 +30,7 @@ const translations = {
         "dev-msg": " в розробці! Скоро буде доступна.",
         "snake-msg": "Запускаємо одиночну гру: ",
         "snake-score": "Рахунок:",
+        "snake-best": "Рекорд:",
         "snake-default-status": "Збирай яблука та уникай стін!",
         "snake-game-over": "Гра закінчена! Натисни 'Заново'.",
         "snake-restart-btn": "Заново",
@@ -54,6 +55,7 @@ const translations = {
         "racing-horn-none": "Немає машин попереду для гудка!",
         "game-dino": "Динозаврик",
         "dino-score": "Рахунок:",
+        "dino-best": "Рекорд:",
         "dino-status": "Плигай!",
         "dino-game-over": "Гра закінчена! Твій рахунок: ",
         "dino-controls": "Керування: Пробіл, Стрілка Вгору або клік мишкою",
@@ -67,6 +69,7 @@ const translations = {
         "sweeper-controls": "Клік — відкрити клітинку, правий клік / довгий тап — поставити прапорець.",
         "game-flappy": "Потужноліт",
         "flappy-score": "Рахунок:",
+        "flappy-best": "Рекорд:",
         "flappy-status": "Тисни Пробіл або клікай для зльоту!",
         "flappy-game-over": "Аварія! Твій рахунок: ",
         "flappy-restart": "Заново",
@@ -92,7 +95,14 @@ const translations = {
         "chess-time-white": "Час білих вийшов! Чорні перемогли ⏱️🎉",
         "chess-time-black": "Час чорних вийшов! Білі перемогли ⏱️🎉",
         "chess-promo-title": "Вибери фігуру для пішака:",
-        "chess-hint": "Натисни на фігуру, щоб побачити можливі ходи."
+        "chess-hint": "Натисни на фігуру, щоб побачити можливі ходи.",
+        "game-2048": "2048",
+        "2048-score": "Рахунок:",
+        "2048-best": "Рекорд:",
+        "2048-status": "З'єднуй однакові числа!",
+        "2048-win": "Перемога! Ти зібрав 2048! 🏆",
+        "2048-game-over": "Гра закінчена! Твій рахунок: ",
+        "2048-controls": "Керування: Стрілки на клавіатурі, W/A/S/D або свайпи"
     },
     en: {
         "site-title": "SkoroGames",
@@ -124,6 +134,7 @@ const translations = {
         "dev-msg": " is in development! Coming soon.",
         "snake-msg": "Starting singleplayer game: ",
         "snake-score": "Score:",
+        "snake-best": "Best:",
         "snake-default-status": "Collect apples and avoid walls!",
         "snake-game-over": "Game over! Click 'Restart'.",
         "snake-restart-btn": "Restart",
@@ -148,6 +159,7 @@ const translations = {
         "racing-horn-none": "No cars ahead to honk at!",
         "game-dino": "Dino Run",
         "dino-score": "Score:",
+        "dino-best": "Best:",
         "dino-status": "Jump!",
         "dino-game-over": "Game over! Your score: ",
         "dino-controls": "Controls: Space, Up Arrow or mouse click",
@@ -161,6 +173,7 @@ const translations = {
         "sweeper-controls": "Click — open cell, right click / long press — place flag.",
         "game-flappy": "Potuzhnolit",
         "flappy-score": "Score:",
+        "flappy-best": "Best:",
         "flappy-status": "Press Space or click to fly!",
         "flappy-game-over": "Crash! Your score: ",
         "flappy-restart": "Restart",
@@ -186,9 +199,25 @@ const translations = {
         "chess-time-white": "White's time is up! Black wins ⏱️🎉",
         "chess-time-black": "Black's time is up! White wins ⏱️🎉",
         "chess-promo-title": "Choose promotion piece:",
-        "chess-hint": "Click a piece to see possible moves."
+        "chess-hint": "Click a piece to see possible moves.",
+        "game-2048": "2048",
+        "2048-score": "Score:",
+        "2048-best": "Best:",
+        "2048-status": "Combine matching numbers!",
+        "2048-win": "Victory! You reached 2048! 🏆",
+        "2048-game-over": "Game Over! Your score: ",
+        "2048-controls": "Controls: Arrow keys, W/A/S/D or swipes"
     }
 };
+
+// Запобігаємо прокручуванню сторінки стрілками та пробілом під час гри
+window.addEventListener('keydown', function(e) {
+    // Перевіряємо, чи натиснуті стрілки або пробіл
+    if(["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.code) > -1) {
+        // Забороняємо стандартну поведінку браузера (прокручування)
+        e.preventDefault();
+    }
+}, false);
 
 let currentAnimationId = null;
 let currentGameTimeout = null;
@@ -467,10 +496,20 @@ if (langSelect) {
 
 categorySelect.addEventListener('change', () => {
     const selected = categorySelect.value;
+    
     gameCards.forEach(card => {
         const players = card.getAttribute('data-players');
+        
+        // Спочатку прибираємо клас анімації, щоб вона могла спрацювати заново
+        card.classList.remove('fade-in');
+        
         if (selected === 'all' || selected === players) {
             card.style.display = 'block';
+            
+            // Додаємо невелику затримку для каскадного ефекту появи карток
+            setTimeout(() => {
+                card.classList.add('fade-in');
+            }, 10);
         } else {
             card.style.display = 'none';
         }
@@ -596,6 +635,13 @@ gameCards.forEach(card => {
             gameContainer.classList.remove('hidden');
             if (restartInfo) restartInfo.classList.add('hidden');
             startBilliards();
+        }
+        else if (gameId === '2048') {
+            clearPreviousGame();
+            gameMenuOptions.classList.add('hidden');
+            gameContainer.classList.remove('hidden');
+            if (restartInfo) restartInfo.classList.add('hidden');
+            start2048();
         }
     });
 });
@@ -1284,11 +1330,15 @@ function startPingPong() {
 function startSnake() {
     clearPreviousGame();
     const t = translations[currentLang];
+    let bestScore = parseInt(localStorage.getItem('skoro_snake_best')) || 0;
 
     gameContainer.innerHTML = `
-        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 12px; background: #f8f9fa; padding: 10px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold;">
-            <div style="background: white; padding: 6px 16px; border-radius: 8px; border: 1px solid #ddd; font-size: 1.1rem; color: #2e7d32;">
+        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 12px; background: #f8f9fa; padding: 10px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold; flex-wrap: wrap; gap: 6px;">
+            <div style="background: white; padding: 6px 14px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; color: #2e7d32;">
                 <span data-i18n="snake-score">${t["snake-score"]}</span> <span id="snake-score">0</span>
+            </div>
+            <div style="background: white; padding: 6px 14px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; color: #2e7d32;">
+                <span data-i18n="snake-best">${t["snake-best"] || "Рекорд:"}</span> <span id="snake-best">${bestScore}</span>
             </div>
             <div id="snake-status" style="font-size: 0.95rem; color: #333;" data-i18n="snake-default-status">${t["snake-default-status"]}</div>
             <button id="snake-restart-btn" style="background: #ff5722; color: white; border: none; padding: 6px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.9rem;" data-i18n="snake-restart-btn">${t["snake-restart-btn"]}</button>
@@ -1315,6 +1365,7 @@ function startSnake() {
     const canvas = document.getElementById('snake-canvas');
     const ctx = canvas.getContext('2d');
     const scoreEl = document.getElementById('snake-score');
+    const bestEl = document.getElementById('snake-best');
     const snakeStatus = document.getElementById('snake-status');
     const restartBtn = document.getElementById('snake-restart-btn');
 
@@ -1361,7 +1412,16 @@ function startSnake() {
     });
 
     spawnFood();
-    const handleSnakeKeydown = (event) => changeDirection(event);
+    const handleSnakeKeydown = (event) => {
+    const key = event.key.toLowerCase();
+    // Перезапуск на клавішу R
+    if (key === 'r' || key === 'к' || event.code === 'KeyR') {
+        event.preventDefault();
+        initGame();
+        return;
+    }
+    changeDirection(event);
+};
     window.addEventListener('keydown', handleSnakeKeydown);
 
     function main() {
@@ -1412,6 +1472,11 @@ function startSnake() {
         if (hasEatenFood) {
             score += 1;
             scoreEl.textContent = score;
+            if (score > bestScore) {
+                bestScore = score;
+                bestEl.textContent = bestScore;
+                localStorage.setItem('skoro_snake_best', bestScore);
+            }
             playEatSound(); 
             spawnFood();
         } else {
@@ -2004,11 +2069,15 @@ function startRacing() {
 function startDino() {
     clearPreviousGame();
     const t = translations[currentLang];
+    let bestScore = parseInt(localStorage.getItem('skoro_dino_best')) || 0;
 
     gameContainer.innerHTML = `
-        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 10px; background: #f8f9fa; padding: 10px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold;">
-            <div style="background: white; padding: 6px 16px; border-radius: 8px; border: 1px solid #ddd; font-size: 1.1rem; color: #333;">
+        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 10px; background: #f8f9fa; padding: 10px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold; flex-wrap: wrap; gap: 6px;">
+            <div style="background: white; padding: 6px 14px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; color: #333;">
                 <span data-i18n="dino-score">${t["dino-score"] || "Рахунок:"}</span> <span id="dino-score">0</span>
+            </div>
+            <div style="background: white; padding: 6px 14px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; color: #333;">
+                <span data-i18n="dino-best">${t["dino-best"] || "Рекорд:"}</span> <span id="dino-best">${bestScore}</span>
             </div>
             <div id="dino-status" style="font-size: 0.95rem; color: #333;" data-i18n="dino-status">${t["dino-status"] || "Натисни Пробіл або стрілку Вгору для стрибка!"}</div>
             <button id="dino-restart-btn" style="background: #ff5722; color: white; border: none; padding: 6px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.9rem;" data-i18n="snake-restart-btn">${t["snake-restart-btn"]}</button>
@@ -2026,6 +2095,7 @@ function startDino() {
     const canvas = document.getElementById('dino-canvas');
     const ctx = canvas.getContext('2d');
     const scoreEl = document.getElementById('dino-score');
+    const bestEl = document.getElementById('dino-best');
     const statusEl = document.getElementById('dino-status');
     const restartBtn = document.getElementById('dino-restart-btn');
 
@@ -2084,11 +2154,17 @@ function startDino() {
     }
 
     const handleKey = (e) => {
-        if (e.code === 'Space' || e.code === 'ArrowUp' || e.key === 'w' || e.key === 'ц') {
-            e.preventDefault();
-            jump();
-        }
-    };
+    const key = e.key.toLowerCase();
+    if (key === 'r' || key === 'к' || e.code === 'KeyR') {
+        e.preventDefault();
+        initGame();
+        return;
+    }
+    if (e.code === 'Space' || e.code === 'ArrowUp' || key === 'w' || key === 'ц') {
+        e.preventDefault();
+        jump();
+    }
+};
     window.addEventListener('keydown', handleKey);
     canvas.addEventListener('click', jump);
 
@@ -2198,6 +2274,11 @@ function startDino() {
             if (!obs.passed && obs.x + obs.width < dino.x) {
                 score += 1;
                 scoreEl.textContent = score;
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestEl.textContent = bestScore;
+                    localStorage.setItem('skoro_dino_best', bestScore);
+                }
                 obs.passed = true;
                 if (gameSpeed < 9.5) gameSpeed += 0.05;
             }
@@ -2410,6 +2491,15 @@ function startMinesweeper() {
         }
     }
 
+    const handleMinesweeperKey = (e) => {
+    const key = e.key.toLowerCase();
+    if ((key === 'r' || key === 'к' || e.code === 'KeyR') && !gameContainer.classList.contains('hidden')) {
+        e.preventDefault();
+        initBoard();
+    }
+};
+window.addEventListener('keydown', handleMinesweeperKey);
+
     function placeMines(avoidR, avoidC) {
         let placed = 0;
         while (placed < totalMines) {
@@ -2549,11 +2639,15 @@ function startMinesweeper() {
 function startFlappy() {
     clearPreviousGame();
     const t = translations[currentLang];
+    let bestScore = parseInt(localStorage.getItem('skoro_flappy_best')) || 0;
 
     gameContainer.innerHTML = `
-        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 8px; background: #f8f9fa; padding: 8px 10px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold;">
+        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 8px; background: #f8f9fa; padding: 8px 10px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold; flex-wrap: wrap; gap: 6px;">
             <div style="background: white; padding: 4px 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; color: #1976d2;">
                 <span data-i18n="flappy-score">${t["flappy-score"] || "Рахунок:"}</span> <span id="flappy-score">0</span>
+            </div>
+            <div style="background: white; padding: 4px 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; color: #f7dd48;">
+                <span data-i18n="flappy-best">${t["flappy-best"] || "Рекорд:"}</span> <span id="flappy-best">${bestScore}</span>
             </div>
             <div id="flappy-status" style="font-size: 0.9rem; color: #333;" data-i18n="flappy-status">${t["flappy-status"] || "Тисни Пробіл або клікай для зльоту!"}</div>
             <button id="flappy-restart-btn" style="background: #ff5722; color: white; border: none; padding: 5px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem;" data-i18n="snake-restart-btn">${t["snake-restart-btn"] || "Заново"}</button>
@@ -2571,6 +2665,7 @@ function startFlappy() {
     const canvas = document.getElementById('flappy-canvas');
     const ctx = canvas.getContext('2d');
     const scoreEl = document.getElementById('flappy-score');
+    const bestEl = document.getElementById('flappy-best');
     const statusEl = document.getElementById('flappy-status');
     const restartBtn = document.getElementById('flappy-restart-btn');
 
@@ -2604,11 +2699,17 @@ function startFlappy() {
     }
 
     const handleKey = (e) => {
-        if (e.code === 'Space' || e.code === 'ArrowUp') {
-            e.preventDefault();
-            flap();
-        }
-    };
+    const key = e.key.toLowerCase();
+    if (key === 'r' || key === 'к' || e.code === 'KeyR') {
+        e.preventDefault();
+        initGame();
+        return;
+    }
+    if (e.code === 'Space' || e.code === 'ArrowUp') {
+        e.preventDefault();
+        flap();
+    }
+};
     window.addEventListener('keydown', handleKey);
     canvas.addEventListener('click', flap);
     canvas.addEventListener('touchstart', (e) => {
@@ -2685,6 +2786,11 @@ function startFlappy() {
             if (!p.passed && p.x + p.width < bird.x) {
                 score++;
                 scoreEl.textContent = score;
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestEl.textContent = bestScore;
+                    localStorage.setItem('skoro_flappy_best', bestScore);
+                }
                 p.passed = true;
             }
 
@@ -3840,3 +3946,286 @@ changeLanguage = function(lang) {
 
 // Запускаємо після завантаження сторінки
 window.addEventListener('DOMContentLoaded', initCustomSelects);
+
+
+
+
+
+// --- ГРА 2048 З ПЛАВНИМИ АНІМАЦІЯМИ ПЕРЕСУВАННЯ ТА ЗЛИВТЯ ---
+function start2048() {
+    clearPreviousGame();
+    const t = translations[currentLang];
+
+    let bestScore = localStorage.getItem('skoro_2048_best') || 0;
+
+    gameContainer.innerHTML = `
+        <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 8px; background: #f8f9fa; padding: 8px 10px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold; flex-wrap: wrap; gap: 6px;">
+            <div style="background: white; padding: 4px 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 0.9rem; color: #776e65;">
+                <span data-i18n="2048-score">${t["2048-score"] || "Рахунок:"}</span> <span id="2048-score">0</span>
+            </div>
+            <div style="background: white; padding: 4px 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 0.9rem; color: #776e65;">
+                <span data-i18n="2048-best">${t["2048-best"] || "Рекорд:"}</span> <span id="2048-best">${bestScore}</span>
+            </div>
+            <button id="2048-restart-btn" style="background: #e74c3c; color: white; border: none; padding: 5px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem;" data-i18n="snake-restart-btn">${t["snake-restart-btn"] || "Заново"}</button>
+        </div>
+        
+        <div id="2048-status" style="text-align: center; margin-bottom: 6px; font-size: 0.9rem; font-weight: bold; color: #776e65;" data-i18n="2048-status">${t["2048-status"] || "З'єднуй однакові числа!"}</div>
+
+        <div class="game-2048-board" id="game-2048-board" style="position: relative;"></div>
+
+        <div style="text-align: center; margin-top: 8px; color: #666; font-size: 0.8rem;" data-i18n="2048-controls">
+            ${t["2048-controls"] || "Керування: Стрілки, W/A/S/D або свайпи"}
+        </div>
+    `;
+
+    const boardEl = document.getElementById('game-2048-board');
+    const scoreEl = document.getElementById('2048-score');
+    const bestEl = document.getElementById('2048-best');
+    const statusEl = document.getElementById('2048-status');
+    const restartBtn = document.getElementById('2048-restart-btn');
+
+    let tiles = []; // Масив об'єктів плиток для анімацій id, r, c, value
+    let score = 0;
+    let gameOver = false;
+    let won = false;
+    let nextId = 1;
+
+    function initGame() {
+        tiles = [];
+        score = 0;
+        gameOver = false;
+        won = false;
+        scoreEl.textContent = score;
+        statusEl.textContent = t["2048-status"] || "З'єднуй однакові числа!";
+        statusEl.style.color = '#776e65';
+        
+        addNewTile();
+        addNewTile();
+        render();
+    }
+
+    restartBtn.addEventListener('click', initGame);
+
+    function addNewTile() {
+        let occupied = new Set(tiles.map(tile => `${tile.r},${tile.c}`));
+        let emptyCells = [];
+        for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 4; c++) {
+                if (!occupied.has(`${r},${c}`)) {
+                    emptyCells.push({r, c});
+                }
+            }
+        }
+        if (emptyCells.length > 0) {
+            let randCell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+            tiles.push({
+                id: nextId++,
+                r: randCell.r,
+                c: randCell.c,
+                value: Math.random() < 0.9 ? 2 : 4,
+                isNew: true,
+                mergedInto: null
+            });
+        }
+    }
+
+    function render() {
+        boardEl.innerHTML = '';
+        
+        // Малюємо фонову сітку (пусті комірки)
+        for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 4; c++) {
+                const bgTile = document.createElement('div');
+                bgTile.className = 'tile-2048 tile-0';
+                bgTile.style.position = 'absolute';
+                bgTile.style.width = '75px';
+                bgTile.style.height = '75px';
+                bgTile.style.left = (c * 83 + 10) + 'px';
+                bgTile.style.top = (r * 83 + 10) + 'px';
+                boardEl.appendChild(bgTile);
+            }
+        }
+
+        // Малюємо самі активні плитки з урахуванням анімацій
+        tiles.forEach(tile => {
+            const el = document.createElement('div');
+            let valClass = tile.value === 2048 ? 'tile-val-2048' : `tile-${tile.value}`;
+            el.className = `tile-2048 ${valClass}`;
+            if (tile.isNew) el.classList.add('tile-new');
+            if (tile.mergedInto) el.classList.add('tile-merged');
+
+            el.textContent = tile.value;
+            el.style.position = 'absolute';
+            el.style.width = '75px';
+            el.style.height = '75px';
+            el.style.left = (tile.c * 83 + 10) + 'px';
+            el.style.top = (tile.r * 83 + 10) + 'px';
+            el.style.zIndex = tile.mergedInto ? 10 : 2;
+
+            boardEl.appendChild(el);
+        });
+
+        scoreEl.textContent = score;
+        if (score > bestScore) {
+            bestScore = score;
+            bestEl.textContent = bestScore;
+            localStorage.setItem('skoro_2048_best', bestScore);
+        }
+    }
+
+    // Логіка переміщення рядків/стовпців із відстеженням злиттів
+    function slideVector(group) {
+        // group містить об'єкти плиток у правильному порядку лінії
+        let filtered = group.filter(t => t !== null);
+        let output = [];
+        let skipped = false;
+
+        for (let i = 0; i < filtered.length; i++) {
+            if (skipped) {
+                skipped = false;
+                continue;
+            }
+            if (i + 1 < filtered.length && filtered[i].value === filtered[i + 1].value) {
+                // Злиття!
+                let t1 = filtered[i];
+                let t2 = filtered[i + 1];
+                
+                t1.value *= 2;
+                score += t1.value;
+                t2.mergedInto = t1.id;
+
+                if (t1.value === 2048 && !won) {
+                    won = true;
+                    statusEl.textContent = t["2048-win"] || "Перемога! 2048 зібрано! 🏆";
+                    statusEl.style.color = '#2e7d32';
+                }
+                output.push(t1);
+                skipped = true;
+            } else {
+                output.push(filtered[i]);
+            }
+        }
+        return output;
+    }
+
+    function move(direction) {
+        if (gameOver) return false;
+        
+        // Очищаємо прапорці попередніх анімацій
+        tiles.forEach(t => {
+            t.isNew = false;
+            t.mergedInto = null;
+        });
+
+        let moved = false;
+
+        // Розбиваємо на лінії залежно від напрямку
+        for (let i = 0; i < 4; i++) {
+            let lineTiles = [];
+            for (let j = 0; j < 4; j++) {
+                let r = (direction === 'left' || direction === 'right') ? i : j;
+                let c = (direction === 'left' || direction === 'right') ? j : i;
+                if (direction === 'right' || direction === 'down') {
+                    r = (direction === 'right') ? i : 3 - j;
+                    c = (direction === 'right') ? 3 - j : i;
+                }
+                let found = tiles.find(t => t.r === r && t.c === c);
+                lineTiles.push(found || null);
+            }
+
+            // Запам'ятовуємо старі позиції для перевірки чи був рух
+            let oldPositions = lineTiles.map(t => t ? `${t.r},${t.c},${t.value}` : 'empty');
+            let processed = slideVector(lineTiles);
+
+            // Розставляємо нові координати
+            processed.forEach((tile, index) => {
+                let newR = (direction === 'left' || direction === 'right') ? i : index;
+                let newC = (direction === 'left' || direction === 'right') ? index : i;
+                if (direction === 'right' || direction === 'down') {
+                    newR = (direction === 'right') ? i : 3 - index;
+                    newC = (direction === 'right') ? 3 - index : i;
+                }
+
+                if (tile.r !== newR || tile.c !== newC) {
+                    moved = true;
+                }
+                tile.r = newR;
+                tile.c = newC;
+            });
+        }
+
+        // Видаляємо плитки, які злилися (вони передали значення іншій)
+        tiles = tiles.filter(t => t.mergedInto === null);
+
+        return moved;
+    }
+
+    function checkGameOver() {
+        if (tiles.length < 16) return false;
+        // Перевіряємо чи є ще можливі ходи для злиття
+        for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 4; c++) {
+                let current = tiles.find(t => t.r === r && t.c === c);
+                if (!current) return false;
+                let right = tiles.find(t => t.r === r && t.c === c + 1);
+                let down = tiles.find(t => t.r === r + 1 && t.c === c);
+                if (right && right.value === current.value) return false;
+                if (down && down.value === current.value) return false;
+            }
+        }
+        return true;
+    }
+
+    function handleInput(dir) {
+        if (gameOver) return;
+        let didMove = move(dir);
+        if (didMove) {
+            addNewTile();
+            render();
+            if (checkGameOver()) {
+                gameOver = true;
+                statusEl.textContent = (t["2048-game-over"] || "Гра закінчена! Рахунок: ") + score;
+                statusEl.style.color = '#d32f2f';
+            }
+        }
+    }
+
+    const handleKey = (e) => {
+        if (gameContainer.classList.contains('hidden')) return;
+        const key = e.key.toLowerCase();
+        if (key === 'arrowleft' || key === 'a' || key === 'ф') { e.preventDefault(); handleInput('left'); }
+        else if (key === 'arrowright' || key === 'd' || key === 'в') { e.preventDefault(); handleInput('right'); }
+        else if (key === 'arrowup' || key === 'w' || key === 'ц') { e.preventDefault(); handleInput('up'); }
+        else if (key === 'arrowdown' || key === 's' || key === 'і') { e.preventDefault(); handleInput('down'); }
+        else if (key === 'r' || key === 'к' || e.code === 'KeyR') { e.preventDefault(); initGame(); }
+    };
+
+    window.addEventListener('keydown', handleKey);
+
+    // Свайпи для мобільних
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    boardEl.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+    }, {passive: true});
+
+    boardEl.addEventListener('touchend', (e) => {
+        if (!touchStartX || !touchStartY) return;
+        let diffX = e.changedTouches[0].clientX - touchStartX;
+        let diffY = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(diffX) > Math.abs(diffY)) {
+            if (diffX > 30) handleInput('right');
+            else if (diffX < -30) handleInput('left');
+        } else {
+            if (diffY > 30) handleInput('down');
+            else if (diffY < -30) handleInput('up');
+        }
+        touchStartX = 0;
+        touchStartY = 0;
+    }, {passive: true});
+
+    initGame();
+}
