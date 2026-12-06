@@ -606,3 +606,134 @@ button, canvas {
         grid-template-columns: 1fr; /* На зовсім маленьких екранах — по 1 картці в рядок */
     }
 }
+
+/* Анімація появи карток ігор при фільтрації */
+.game-card {
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.4s ease, transform 0.4s ease;
+}
+
+.game-card.fade-in {
+    animation: cardAppear 0.2s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.75);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Для браузерів Chrome, Safari та Opera */
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* Для Firefox та Internet Explorer */
+body {
+    scrollbar-width: none; /* Приховує скрол у Firefox */
+    -ms-overflow-style: none; /* Приховує скрол у IE/Edge */
+}
+
+/* --- СТИЛІ ДЛЯ ІГРИ 2048 --- */
+.game-2048-board {
+    display: grid;
+    grid-template-columns: repeat(4, 75px);
+    grid-template-rows: repeat(4, 75px);
+    gap: 8px;
+    background: #bbada0;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    margin: 10px auto;
+    width: max-content;
+    touch-action: none;
+}
+
+.tile-2048 {
+    width: 75px;
+    height: 75px;
+    background: #cdc1b4;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #776e65;
+    user-select: none;
+}
+
+/* Кольори для кожної плитки окремо */
+.tile-0 { background: #cdc1b4; color: transparent; }
+.tile-2 { background: #eee4da; color: #776e65; }
+.tile-4 { background: #ede0c8; color: #776e65; }
+.tile-8 { background: #f2b179; color: #f9f6f2; }
+.tile-16 { background: #f59563; color: #f9f6f2; }
+.tile-32 { background: #f67c5f; color: #f9f6f2; }
+.tile-64 { background: #f65e3b; color: #f9f6f2; }
+.tile-128 { background: #edcf72; color: #f9f6f2; font-size: 20px; }
+.tile-256 { background: #edcc61; color: #f9f6f2; font-size: 20px; }
+.tile-512 { background: #edc850; color: #f9f6f2; font-size: 20px; }
+.tile-1024 { background: #edc53f; color: #f9f6f2; font-size: 17px; }
+.tile-val-2048 { background: #edc22e; color: #f9f6f2; font-size: 17px; }
+
+@media (max-width: 480px) {
+    .game-2048-board {
+        grid-template-columns: repeat(4, 65px);
+        grid-template-rows: repeat(4, 65px);
+        gap: 6px;
+        padding: 8px;
+    }
+    .tile-2048 {
+        width: 65px;
+        height: 65px;
+        font-size: 20px;
+    }
+    .tile-128, .tile-256, .tile-512 { font-size: 17px; }
+    .tile-1024, .tile-val-2048 { font-size: 14px; }
+}
+
+/* --- АНІМАЦІЇ ДЛЯ 2048 --- */
+
+/* Анімація появи нової плитки */
+@keyframes appear {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.tile-new {
+    animation: appear 0.2s ease-in-out forwards;
+}
+
+/* Анімація злиття (збільшення та повернення до нормального розміру) */
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.18);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.tile-merged {
+    animation: pop 0.2s ease-in-out forwards;
+}
+
+/* Плавний рух плиток сітки */
+.tile-2048 {
+    position: relative;
+    transition: transform 0.15s ease-in-out, background-color 0.15s ease-in-out;
+}
