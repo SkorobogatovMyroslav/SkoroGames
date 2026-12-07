@@ -744,70 +744,69 @@ body {
     transition: transform 0.15s ease-in-out, background-color 0.15s ease-in-out;
 }
 
-/* --- АДАПТИВНІСТЬ МОДАЛЬНИХ ВІКОН ДЛЯ МОБІЛЬНИХ ТА LANDSCAPE --- */
-@media (max-width: 768px) {
+/* --- ПОВНЕ ВМІЩЕННЯ БУДЬ-ЯКОЇ ГРИ НА ЕКРАН (НАВІТЬ У LANDSCAPE) --- */
+
+@media (max-width: 950px) {
+    .modal {
+        padding: 4px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+    }
+
     .modal-content {
-        width: 95% !important;
-        max-height: 85vh !important;
-        overflow-y: auto !important;
-        padding: 15px !important;
-        box-sizing: border-box;
+        max-height: 96dvh !important;
+        max-width: 96vw !important;
+        overflow: hidden !important;
+        padding: 12px 15px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
     }
 }
 
-/* Спеціально для телефонів, повернутих набік (landscape) */
-@media (max-height: 500px) and (orientation: landscape) {
-    .modal {
-        align-items: flex-start !important;
-        padding-top: 10px !important;
-        padding-bottom: 10px !important;
-        overflow-y: auto !important;
-    }
-
+/* Коли телефон перевернутий набік (мала висота екрана) */
+@media (max-height: 550px) and (orientation: landscape) {
     .modal-content {
+        /* Автоматично масштабуємо всю білу менюшку так, щоб вона 100% влізла по висоті */
+        transform: scale(0.56) !important;
+        transform-origin: center center !important;
         max-height: none !important;
-        width: 85% !important;
-        padding: 10px 15px !important;
-        margin: 0 auto 20px auto !important;
+        width: auto !important;
+        min-width: 340px !important;
+        padding: 14px 20px !important;
+        margin: 0 !important;
     }
 
-    .modal-content h2, 
+    /* Прибираємо зайві відступи у текстах та заголовках всередині модалки */
+    .modal-content h2,
     .modal-content h3 {
-        font-size: 16px !important;
-        margin: 3px 0 !important;
+        margin: 2px 0 6px 0 !important;
+        font-size: 18px !important;
+    }
+
+    .modal-content p {
+        margin: 4px 0 !important;
     }
 
     .score-board {
-        margin-bottom: 5px !important;
-        padding: 5px !important;
+        width: 100% !important;
+        margin-bottom: 6px !important;
     }
 
-    .score-box {
-        padding: 4px 8px !important;
+    /* Усі канваси ігор (Змійка, Пінг-понг, Дино, Більярд, Гонки, Літак тощо) */
+    .modal-content canvas {
+        max-height: 460px !important;
+        width: auto !important;
+        max-width: 100% !important;
     }
+}
 
-    .tic-tac-toe-board {
-        grid-template-columns: repeat(3, 50px) !important;
-        grid-template-rows: repeat(3, 50px) !important;
-        gap: 4px !important;
-        margin: 10px 0 !important;
-    }
-
-    .cell {
-        font-size: 1.8rem !important;
-        border-radius: 8px !important;
-    }
-
-    .game-2048-board {
-        width: 240px !important;
-        height: 240px !important;
-        padding: 8px !important;
-        margin: 5px auto !important;
-    }
-
-    .tile-2048 {
-        width: 50px !important;
-        height: 50px !important;
-        font-size: 18px !important;
+/* Для дуже вузьких/низьких екранів у landscape (менше 380px у висоту з панеллю браузера) */
+@media (max-height: 390px) and (orientation: landscape) {
+    .modal-content {
+        transform: scale(0.46) !important;
     }
 }
