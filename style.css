@@ -743,3 +743,35 @@ body {
     position: relative;
     transition: transform 0.15s ease-in-out, background-color 0.15s ease-in-out;
 }
+
+
+/* Універсальне обмеження для модальних вікон на мобільних */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95% !important;
+        max-height: 85vh !important; /* Обмежуємо висоту вікна, щоб воно не вилазило за екран */
+        overflow-y: auto !important; /* Додаємо внутрішній скрол, якщо контент довший за екран */
+        padding: 15px !important;
+        box-sizing: border-box;
+    }
+}
+
+/* Спеціально для телефонів, повернутих набік (landscape) */
+@media (max-height: 500px) and (orientation: landscape) {
+    .modal-content {
+        max-height: 95vh !important;
+        padding: 10px 15px !important;
+        margin: 5px auto;
+    }
+
+    /* Робимо заголовки та відступи всередині гри компактнішими в альбомному режимі */
+    .modal-content h2, 
+    .modal-content h3 {
+        font-size: 18px !important;
+        margin: 5px 0 !important;
+    }
+
+    .score-board {
+        margin-bottom: 8px !important;
+    }
+}
