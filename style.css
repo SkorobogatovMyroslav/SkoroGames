@@ -744,13 +744,12 @@ body {
     transition: transform 0.15s ease-in-out, background-color 0.15s ease-in-out;
 }
 
-
-/* Універсальне обмеження для модальних вікон на мобільних */
+/* --- АДАПТИВНІСТЬ МОДАЛЬНИХ ВІКОН ДЛЯ МОБІЛЬНИХ ТА LANDSCAPE --- */
 @media (max-width: 768px) {
     .modal-content {
         width: 95% !important;
-        max-height: 85vh !important; /* Обмежуємо висоту вікна, щоб воно не вилазило за екран */
-        overflow-y: auto !important; /* Додаємо внутрішній скрол, якщо контент довший за екран */
+        max-height: 85vh !important;
+        overflow-y: auto !important;
         padding: 15px !important;
         box-sizing: border-box;
     }
@@ -758,20 +757,57 @@ body {
 
 /* Спеціально для телефонів, повернутих набік (landscape) */
 @media (max-height: 500px) and (orientation: landscape) {
-    .modal-content {
-        max-height: 95vh !important;
-        padding: 10px 15px !important;
-        margin: 5px auto;
+    .modal {
+        align-items: flex-start !important;
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        overflow-y: auto !important;
     }
 
-    /* Робимо заголовки та відступи всередині гри компактнішими в альбомному режимі */
+    .modal-content {
+        max-height: none !important;
+        width: 85% !important;
+        padding: 10px 15px !important;
+        margin: 0 auto 20px auto !important;
+    }
+
     .modal-content h2, 
     .modal-content h3 {
-        font-size: 18px !important;
-        margin: 5px 0 !important;
+        font-size: 16px !important;
+        margin: 3px 0 !important;
     }
 
     .score-board {
-        margin-bottom: 8px !important;
+        margin-bottom: 5px !important;
+        padding: 5px !important;
+    }
+
+    .score-box {
+        padding: 4px 8px !important;
+    }
+
+    .tic-tac-toe-board {
+        grid-template-columns: repeat(3, 50px) !important;
+        grid-template-rows: repeat(3, 50px) !important;
+        gap: 4px !important;
+        margin: 10px 0 !important;
+    }
+
+    .cell {
+        font-size: 1.8rem !important;
+        border-radius: 8px !important;
+    }
+
+    .game-2048-board {
+        width: 240px !important;
+        height: 240px !important;
+        padding: 8px !important;
+        margin: 5px auto !important;
+    }
+
+    .tile-2048 {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 18px !important;
     }
 }
