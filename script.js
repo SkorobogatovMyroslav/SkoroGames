@@ -1,7 +1,7 @@
 // --- СЛОВНИК ПЕРЕКЛАДІВ ---
 const translations = {
     uk: {
-        "site-title": "SkoroGames༼ つ ◕_◕",
+        "site-title": "SkoroGames",
         "settings-btn": "⚙️ Налаштування",
         "category-label": "Категорія: ",
         "cat-all": "Усі ігри (Звичайні)",
