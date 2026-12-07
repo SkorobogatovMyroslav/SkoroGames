@@ -1,11 +1,16 @@
 /* Загальні стилі та сучасний шрифт */
 body {
     font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
     margin: 0;
     padding: 25px;
     color: #2d3748;
     min-height: 100vh;
+    /* М'який холодний світло-сірий фон з точковим паттерном */
+    background-color: #eef0f4;
+    background-image: 
+        radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.8) 0%, transparent 70%),
+        radial-gradient(#cbd2df 1.2px, transparent 1.2px);
+    background-size: 100% 100%, 20px 20px;
 }
 
 /* Шапка сайту з ефектом скла */
@@ -639,32 +644,33 @@ body {
 }
 
 /* --- СТИЛІ ДЛЯ ІГРИ 2048 --- */
+/* Великий розмір за замовчуванням (для ноутбуків та ПК) */
 .game-2048-board {
-    display: grid;
-    grid-template-columns: repeat(4, 75px);
-    grid-template-rows: repeat(4, 75px);
-    gap: 8px;
+    position: relative;
+    width: 352px;
+    height: 352px;
     background: #bbada0;
-    padding: 10px;
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-radius: 10px;
+    padding: 12px; /* Важливо, щоб відступи з усіх боків були однаковими */
     margin: 10px auto;
-    width: max-content;
-    touch-action: none;
+    box-sizing: border-box;
+    display: block;
 }
 
 .tile-2048 {
+    position: absolute;
     width: 75px;
     height: 75px;
     background: #cdc1b4;
-    border-radius: 8px;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 700;
     color: #776e65;
     user-select: none;
+    transition: left 0.15s ease-in-out, top 0.15s ease-in-out, background-color 0.15s ease-in-out;
 }
 
 /* Кольори для кожної плитки окремо */
@@ -683,18 +689,18 @@ body {
 
 @media (max-width: 480px) {
     .game-2048-board {
-        grid-template-columns: repeat(4, 65px);
-        grid-template-rows: repeat(4, 65px);
-        gap: 6px;
-        padding: 8px;
+        width: 290px;
+        height: 290px;
+        padding: 10px;
     }
+
     .tile-2048 {
-        width: 65px;
-        height: 65px;
-        font-size: 20px;
+        width: 62px;
+        height: 62px;
+        font-size: 22px;
     }
     .tile-128, .tile-256, .tile-512 { font-size: 17px; }
-    .tile-1024, .tile-val-2048 { font-size: 14px; }
+    .tile-1024, .tile-val-2048 { font-size: 17px; }
 }
 
 /* --- АНІМАЦІЇ ДЛЯ 2048 --- */
