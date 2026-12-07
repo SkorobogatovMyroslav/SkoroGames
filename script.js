@@ -1,7 +1,7 @@
 // --- СЛОВНИК ПЕРЕКЛАДІВ ---
 const translations = {
     uk: {
-        "site-title": "SkoroGames",
+        "site-title": "SkoroGames༼ つ ◕_◕",
         "settings-btn": "⚙️ Налаштування",
         "category-label": "Категорія: ",
         "cat-all": "Усі ігри (Звичайні)",
@@ -4031,6 +4031,11 @@ function start2048() {
 
     function render() {
         boardEl.innerHTML = '';
+
+        const isMobile = window.innerWidth <= 480;
+        const tileSize = isMobile ? 62 : 75;
+        const step = isMobile ? 68 : 83;
+        const padding = isMobile ? 10 : 12; // Має збігатися з padding у CSS!
         
         // Малюємо фонову сітку (пусті комірки)
         for (let r = 0; r < 4; r++) {
@@ -4038,15 +4043,15 @@ function start2048() {
                 const bgTile = document.createElement('div');
                 bgTile.className = 'tile-2048 tile-0';
                 bgTile.style.position = 'absolute';
-                bgTile.style.width = '75px';
-                bgTile.style.height = '75px';
-                bgTile.style.left = (c * 83 + 10) + 'px';
-                bgTile.style.top = (r * 83 + 10) + 'px';
+                bgTile.style.width = tileSize + 'px';
+                bgTile.style.height = tileSize + 'px';
+                bgTile.style.left = (c * step + padding) + 'px';
+                bgTile.style.top = (r * step + padding) + 'px';
                 boardEl.appendChild(bgTile);
             }
         }
 
-        // Малюємо самі активні плитки з урахуванням анімацій
+        // Малюємо активні плитки
         tiles.forEach(tile => {
             const el = document.createElement('div');
             let valClass = tile.value === 2048 ? 'tile-val-2048' : `tile-${tile.value}`;
@@ -4056,10 +4061,10 @@ function start2048() {
 
             el.textContent = tile.value;
             el.style.position = 'absolute';
-            el.style.width = '75px';
-            el.style.height = '75px';
-            el.style.left = (tile.c * 83 + 10) + 'px';
-            el.style.top = (tile.r * 83 + 10) + 'px';
+            el.style.width = tileSize + 'px';
+            el.style.height = tileSize + 'px';
+            el.style.left = (tile.c * step + padding) + 'px';
+            el.style.top = (tile.r * step + padding) + 'px';
             el.style.zIndex = tile.mergedInto ? 10 : 2;
 
             boardEl.appendChild(el);
